@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE CHOICE — 당신의 선택은?</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090D; --bg2:#14161D; --bg3:#1B1E27;
+  --red:#E64B55; --red-d:#7a1f27; --blue:#3978D6; --blue-d:#173a6f;
+  --txt:#F3F4F7; --sub:#B4B8C3; --mute:#7C818E; --dim:#4A4E59;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --gold:#CFAE6E; --silver:#C9CED8;
+  --kr:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --disp:"Anton","Bebas Neue","Oswald",Impact,"Arial Narrow",var(--kr);
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --ease:cubic-bezier(.2,.75,.12,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--kr);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea,select{font-family:inherit;color:inherit}
+.hidden{display:none!important}
+::selection{background:var(--red);color:#fff}
+
+/* ================= TEACHER CONSOLE ================= */
+#teacher{min-height:100%;background:
+  radial-gradient(1200px 500px at 0% -10%,rgba(230,75,85,.10),transparent 60%),
+  radial-gradient(1200px 500px at 100% -10%,rgba(57,120,214,.10),transparent 60%),var(--bg)}
+.t-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:16px 32px;background:rgba(8,9,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.t-brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.t-brand b{font-family:var(--disp);font-weight:400;font-size:30px;letter-spacing:.06em}
+.t-brand b i{font-style:normal;color:var(--red)} .t-brand b em{font-style:normal;color:var(--blue)}
+.t-brand span{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--mute)}
+.t-tabs{display:flex;gap:4px;flex:1}
+.t-tab{padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--sub);transition:.2s}
+.t-tab:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+.t-tab.on{background:var(--txt);color:#000}
+.t-actions{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);font-size:15px;font-weight:600;color:var(--txt);background:rgba(255,255,255,.02);transition:.18s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+.btn:active{transform:scale(.97)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.xs{height:28px;padding:0 9px;font-size:12px;border-radius:7px}
+.btn.primary{background:var(--txt);color:#000;border-color:var(--txt)}
+.btn.primary:hover{background:#fff}
+.btn.go{background:linear-gradient(90deg,var(--red),#b9407f 50%,var(--blue));border:0;color:#fff;height:48px;padding:0 24px;font-size:16px;letter-spacing:.02em;box-shadow:0 10px 40px -10px rgba(230,75,85,.6)}
+.btn.go:hover{filter:brightness(1.1)}
+.btn.danger{color:#ff8b92;border-color:rgba(230,75,85,.4)}
+.btn.danger:hover{background:rgba(230,75,85,.12)}
+.btn:disabled{opacity:.35;pointer-events:none}
+#tmain{padding:28px 32px 60px;max-width:1720px;margin:0 auto}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.2em;color:var(--mute);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3 b{color:var(--txt);font-family:var(--kr);letter-spacing:0;font-size:17px}
+.prep{display:grid;grid-template-columns:300px minmax(0,1fr) 420px;gap:20px;align-items:start}
+@media(max-width:1380px){.prep{grid-template-columns:280px minmax(0,1fr)}.prep .selcard{grid-column:1/-1}}
+@media(max-width:900px){.prep{grid-template-columns:1fr}.t-head{flex-wrap:wrap;padding:12px 16px}.t-tabs{order:3;width:100%;overflow:auto}#tmain{padding:18px 14px}}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:13px;color:var(--sub);font-weight:600}
+.field small{font-size:12px;color:var(--mute);line-height:1.5}
+.inp,.ta,.sel{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;font-size:15px;outline:none;transition:.15s}
+.inp:focus,.ta:focus,.sel:focus{border-color:var(--silver);background:rgba(0,0,0,.5)}
+.ta{min-height:76px;resize:vertical;line-height:1.55}
+.sel option{background:#15171e}
+.row{display:flex;gap:10px;align-items:center}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#2a2d36;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#9aa0ab;transition:.2s var(--ease)}
+.sw.on{background:var(--txt)} .sw.on::after{left:23px;background:#000}
+.seg{display:flex;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;padding:11px 10px;border-radius:9px;font-size:14px;font-weight:600;color:var(--sub);transition:.18s;line-height:1.3}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:2px}
+.seg button.on{background:var(--bg3);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--sub);display:inline-flex;gap:7px;align-items:center;transition:.15s}
+.chip em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.chip.on{border-color:var(--txt);color:var(--txt);background:rgba(255,255,255,.06)}
+.chip.on em{color:var(--gold)}
+.chip.off{opacity:.38}
+.qgroup{margin-top:22px}
+.qgroup:first-child{margin-top:0}
+.qgroup-h{display:flex;align-items:center;gap:12px;padding:0 4px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.qgroup-h b{font-size:15px}
+.qgroup-h span{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mute)}
+.qgroup-h .cnt-pill{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--gold)}
+.qrow{display:flex;align-items:center;gap:14px;padding:11px 10px;border-radius:10px;transition:.12s;cursor:pointer}
+.qrow:hover{background:rgba(255,255,255,.035)}
+.qrow .cb{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center;transition:.15s}
+.qrow.on .cb{background:var(--txt);border-color:var(--txt)}
+.qrow.on .cb::after{content:"";width:10px;height:6px;border-left:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.qrow .qt{flex:1;font-size:14.5px;line-height:1.5;color:var(--sub)}
+.qrow.on .qt{color:var(--txt)}
+.qrow .qn{font-family:var(--mono);font-size:11px;color:var(--mute);width:26px;flex:none}
+.tag{font-size:11px;font-family:var(--mono);padding:3px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.tag.vid{color:#ff9aa1;border-color:rgba(230,75,85,.4)}
+.tag.warn{color:var(--gold);border-color:rgba(207,174,110,.45)}
+.sellist{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 380px);min-height:120px;overflow:auto;margin:0 -6px;padding:0 6px}
+.selitem{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);transition:.15s}
+.selitem.dragging{opacity:.35}
+.selitem.over{border-color:var(--silver)}
+.selitem .grip{cursor:grab;color:var(--dim);font-size:16px;padding:0 2px;user-select:none}
+.selitem .no{font-family:var(--disp);font-size:22px;width:30px;text-align:center;color:var(--sub)}
+.selitem .body{flex:1;min-width:0}
+.selitem .body small{display:block;font-size:11px;color:var(--mute);margin-bottom:3px}
+.selitem .body p{font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.selitem .ops{display:flex;gap:3px}
+.selitem .ops button{width:30px;height:30px;border-radius:8px;color:var(--mute);font-size:13px}
+.selitem .ops button:hover{background:rgba(255,255,255,.08);color:var(--txt)}
+.selitem .ops button.has{color:var(--red)}
+.empty{padding:30px 10px;text-align:center;color:var(--mute);font-size:14px;line-height:1.7}
+.bigcount{display:flex;align-items:baseline;gap:8px}
+.bigcount b{font-family:var(--disp);font-size:46px;font-weight:400;line-height:1}
+.bigcount span{color:var(--mute);font-size:14px}
+.catbar{display:flex;gap:3px;height:6px;margin:14px 0 18px}
+.catbar i{flex:1;border-radius:3px;background:#22252e}
+.catbar i.f{background:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);font-weight:600;padding:10px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar .grow{flex:1}
+.rec{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(0,0,0,.25)}
+.rec b{font-size:16px}
+.rec p{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;font-size:11px;font-family:var(--mono);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.badge.live{background:rgba(230,75,85,.15);color:#ff8b92}
+.badge.done{background:rgba(255,255,255,.07);color:var(--sub)}
+.hint{font-size:13px;color:var(--mute);line-height:1.6}
+.notice{padding:14px 16px;border-radius:12px;background:rgba(207,174,110,.07);border:1px solid rgba(207,174,110,.25);font-size:13px;line-height:1.65;color:#e2cfa5}
+
+.t-head .btn.go.hide{visibility:hidden}
+.home{max-width:1240px;margin:0 auto;height:calc(100vh - 81px - 90px);min-height:480px;display:flex;flex-direction:column}
+.home .home-grid{flex:1;min-height:0}
+.home .home-grid>div:first-child{display:flex;flex-direction:column;min-height:0;height:100%}
+.home .hq{flex:1;min-height:0;overflow:auto;padding-right:6px}
+@media(max-width:1000px){.home{height:auto}.home .hq{overflow:visible}}
+.resume{display:flex;align-items:center;gap:16px;padding:10px 14px 10px 18px;border-radius:14px;border:1px solid rgba(230,75,85,.35);background:rgba(230,75,85,.07);margin-bottom:18px;font-size:15px}
+.resume b{flex:1}
+.home-hero{margin-bottom:22px}
+.home-hero .ey{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.home-hero h1{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:14px}
+.home-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero p{font-size:17px;color:var(--sub);margin-top:12px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media(max-width:1000px){.home-grid{grid-template-columns:1fr}}
+.hq-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hq-head b{font-size:15px;color:var(--sub);font-weight:600}
+.hq{display:flex;flex-direction:column;gap:8px}
+.hq-item{display:flex;align-items:center;gap:18px;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left;width:100%;transition:.15s;animation:fu2 .45s var(--ease) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes fu2{from{opacity:0;transform:translateY(8px)}}
+.hq-item:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
+.hq-item .n{font-family:var(--disp);font-size:28px;color:var(--mute);width:34px;flex:none}
+.hq-item .c{flex:none;width:118px;font-size:12px;font-weight:600;color:var(--gold);line-height:1.35}
+.hq-item .t{flex:1;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hq-item .v{font-size:11px;color:#ff9aa1;font-family:var(--mono)}
+.hside{display:flex;flex-direction:column;gap:22px}
+.hside .lab{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);font-size:22px}
+.stepper button:hover{background:rgba(255,255,255,.07)}
+.stepper b{flex:1;text-align:center;font-family:var(--disp);font-size:34px;font-weight:400}
+.stepper b small{font-family:var(--kr);font-size:15px;color:var(--mute);margin-left:4px}
+.cntin{width:90px;background:none;border:0;border-bottom:2px solid var(--line2);text-align:center;font-family:var(--disp);font-size:34px;color:var(--txt);outline:none;-moz-appearance:textfield}
+.cntin::-webkit-outer-spin-button,.cntin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cntin:focus{border-color:var(--txt)}
+.hero-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:14px}
+.hero-row h1{margin-top:0!important}
+.hero-btns{display:flex;gap:10px}
+.pbtn{height:52px;padding:0 22px;border-radius:14px;font-size:16px;font-weight:700;color:#e4dbff;border:1.5px solid rgba(139,92,246,.7);background:rgba(139,92,246,.12);transition:.18s;white-space:nowrap}
+.pbtn:hover{background:rgba(139,92,246,.25);border-color:#a78bfa}
+.pbtn:active{transform:scale(.97)}
+.pbtn.fill{background:linear-gradient(135deg,#8B5CF6,#6D28D9);border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(139,92,246,.8)}
+.pbtn.fill:hover{filter:brightness(1.12)}
+.pk-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.pk-top .cnt{font-size:15px;color:var(--sub)} .pk-top .cnt b{font-family:var(--disp);font-size:30px;color:#c4b5fd;font-weight:400;margin-right:4px}
+.pk-list{max-height:min(58vh,620px);overflow:auto;margin:8px -8px 0;padding:0 8px}
+.pk-list .qrow.on .cb{background:#8B5CF6;border-color:#8B5CF6}
+.pk-list .qrow.on .cb::after{border-color:#fff}
+.pk-list .ord{font-family:var(--disp);font-size:18px;color:#c4b5fd;width:24px;text-align:center}
+.bigreroll{height:60px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font-size:18px;font-weight:700;transition:.2s}
+.bigreroll:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.bigreroll:active{transform:scale(.98)}
+.bigstart{height:72px;border-radius:18px;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--red),#b9407f 50%,var(--blue));box-shadow:0 18px 50px -14px rgba(230,75,85,.7);transition:.2s}
+.bigstart:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.textlink{font-size:15px;color:var(--sub);text-align:center;padding:6px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--dim)}
+.textlink:hover{color:var(--txt)}
+.hflow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+.hflow li{position:relative;padding-right:20px}
+.hflow li i{font-style:normal;font-family:var(--disp);font-size:22px;color:var(--gold)}
+.hflow li b{display:block;font-size:15px;margin-top:6px}
+.hflow li span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.5}
+.hflow li.off{opacity:.35}
+.backbar{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.backbar h2{font-size:22px}
+.intro{max-width:1400px;margin:0 auto;min-height:calc(100vh - 81px - 90px);display:flex;flex-direction:column;justify-content:center;gap:34px}
+.in-hero .ey{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.in-hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(64px,8vw,112px);letter-spacing:.05em;line-height:1;margin-top:14px}
+.in-hero h1 .r{color:var(--red)} .in-hero h1 .b{color:var(--blue)}
+.in-hero p{font-size:18px;line-height:1.7;color:var(--sub);margin-top:16px}
+.in-hero p b{color:var(--txt)}
+.in-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1100px){.in-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.in-steps{grid-template-columns:1fr}}
+.in-step{position:relative;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:22px 22px 20px;overflow:hidden;animation:fu2 .6s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+.in-step::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.in-n{font-family:var(--disp);font-size:34px;color:var(--c);line-height:1}
+.in-step h3{font-size:22px;margin-top:10px}
+.in-step small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.in-step p{font-size:14.5px;line-height:1.65;color:var(--sub);margin-top:12px}
+.in-step p b{color:var(--txt)}
+.in-step ul{list-style:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.in-step li{font-size:13.5px;line-height:1.5;color:var(--sub);padding-left:14px;position:relative}
+.in-step li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.in-step li b{color:var(--txt);margin-right:4px}
+ @media(max-height:860px){.intro{gap:20px}.in-hero h1{font-size:64px;margin-top:8px}.in-hero p{font-size:15.5px;margin-top:10px;line-height:1.6}.in-step{padding:16px 18px}.in-n{font-size:26px}.in-step h3{font-size:19px;margin-top:6px}.in-step p{font-size:13.5px;margin-top:8px;line-height:1.55}.in-step ul{margin-top:8px;padding-top:8px;gap:4px}.in-step li{font-size:12.5px}#tmain:has(.intro){padding-top:16px;padding-bottom:16px}.intro{min-height:calc(100vh - 81px - 32px)}}
+.in-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.in-tips{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+/* modal (console) */
+.mback{position:fixed;inset:0;z-index:100;background:rgba(3,4,6,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;animation:fade .25s}
+.modal{width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#101218;border:1px solid var(--line2);border-radius:20px;padding:28px 30px;animation:pop .35s var(--ease);position:relative}
+.modal.wide{width:min(1100px,100%)}
+.modal h2{font-size:22px;margin-bottom:6px}
+.modal .mx{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:10px;font-size:20px;color:var(--mute)}
+.modal .mx:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.vthumb{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:13px;color:var(--sub)}
+.vthumb img{width:128px;height:72px;object-fit:cover;border-radius:6px;background:#000}
+.sechead{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold);margin:22px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.detail dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:16px}
+.detail dd{font-size:15px;line-height:1.65;margin-top:5px;white-space:pre-line}
+
+/* toast / confirm (shared) */
+#toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,30px);opacity:0;z-index:400;background:#f3f4f7;color:#000;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;pointer-events:none;transition:.35s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.cback{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:grid;place-items:center;animation:fade .2s}
+.cbox{width:min(520px,92vw);background:#111319;border:1px solid var(--line2);border-radius:20px;padding:30px;animation:pop .3s var(--ease)}
+.cbox p{font-size:18px;line-height:1.6;white-space:pre-line}
+.cbox .row{justify-content:flex-end;margin-top:26px}
+.cbox .btn{height:52px;padding:0 24px;font-size:16px}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+
+/* ================= GAME ================= */
+#game{position:fixed;inset:0;background:#000;overflow:hidden;z-index:50;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--bg)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vign{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}
+.slide{position:absolute;inset:0;z-index:5}
+.slide.enter{animation:sIn .8s var(--ease) both}
+.slide.leave{animation:sOut .45s ease both;pointer-events:none}
+.slide.enter.back{animation-name:sInB}
+@keyframes sIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes sInB{from{opacity:0;transform:translateX(-60px)}}
+@keyframes sOut{to{opacity:0;transform:scale(.97);filter:blur(6px)}}
+
+/* chrome */
+.g-top{position:absolute;left:0;right:0;top:0;height:96px;z-index:60;display:flex;align-items:center;padding:0 56px;gap:24px;pointer-events:none}
+.g-top>*{pointer-events:auto}
+.g-mark{font-family:var(--disp);font-size:26px;letter-spacing:.1em;color:var(--txt);opacity:.9}
+.g-mark i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 10px 4px 0;box-shadow:12px 0 0 var(--blue)}
+.g-mark i{margin-right:24px}
+.g-crumb{font-family:var(--mono);font-size:15px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
+.g-crumb b{color:var(--txt);font-weight:600}
+.g-tools{margin-left:auto;display:flex;gap:10px}
+.g-ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;color:var(--sub);border:1px solid var(--line);background:rgba(8,9,13,.5);backdrop-filter:blur(10px);transition:.2s}
+.g-ic:hover{color:var(--txt);border-color:var(--line2)}
+.g-ic svg{width:26px;height:26px}
+.g-bot{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:60;display:flex;align-items:center;padding:0 48px;gap:32px;pointer-events:none}
+.g-bot>*{pointer-events:auto}
+.g-nav{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(8,9,13,.55);backdrop-filter:blur(10px);color:var(--txt);transition:.2s var(--ease)}
+.g-nav svg{width:34px;height:34px}
+.g-nav:hover{background:rgba(255,255,255,.08)}
+.g-nav:active{transform:scale(.92)}
+.g-nav.next{background:var(--txt);color:#000;border-color:var(--txt);width:96px;height:96px}
+.g-nav.next:hover{background:#fff}
+.g-nav:disabled{opacity:.2;pointer-events:none}
+.g-prog{flex:1;display:flex;flex-direction:column;gap:12px;align-items:center}
+.g-step{font-family:var(--mono);font-size:14px;letter-spacing:.3em;color:var(--mute)}
+.g-step b{color:var(--txt);font-weight:600}
+.g-bar{width:100%;max-width:1000px;height:2px;background:rgba(255,255,255,.08);border-radius:3px;position:relative;overflow:hidden}
+.g-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--red),var(--silver),var(--blue));transition:width .6s var(--ease)}
+.g-stepper{display:flex;gap:4px;align-items:center}
+.g-stepper button{font-size:17px;font-weight:600;color:var(--dim);padding:8px 16px;border-radius:999px;transition:.3s}
+.g-stepper button.done{color:var(--sub)}
+.g-stepper button.on{background:var(--txt);color:#000}
+.g-stepper i{font-style:normal;color:var(--dim);font-size:13px}
+
+/* common slide pieces */
+.eyebrow{font-family:var(--mono);font-size:20px;letter-spacing:.36em;color:var(--mute);text-transform:uppercase}
+.eyebrow b{color:var(--txt);font-weight:600}
+.k{font-family:var(--kr);letter-spacing:.06em;font-weight:600;text-transform:none}
+.icard h5,.rt-mid h4,.cmp-side .eyebrow{font-family:var(--kr)!important;letter-spacing:.08em!important}
+.eyebrow .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin:0 16px 2px;vertical-align:middle}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.glow.r{background:var(--red)} .glow.b{background:var(--blue)} .glow.g{background:var(--gold)}
+.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(14px);animation:wIn .9s var(--ease) forwards;animation-delay:calc(var(--d,0s) + var(--i)*65ms)}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+.fu{opacity:0;animation:fu .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.fi{opacity:0;animation:fi 1s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fi{to{opacity:1}}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:76px;padding:0 36px;border-radius:20px;font-size:26px;font-weight:700;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:.18s var(--ease);white-space:nowrap}
+.gbtn:hover{background:rgba(255,255,255,.08)}
+.gbtn:active{transform:scale(.96)}
+.gbtn.w1{background:var(--txt);color:#000;border-color:var(--txt)}
+.gbtn.sm{height:60px;font-size:21px;padding:0 26px;border-radius:16px}
+.gbtn.on{background:var(--txt);color:#000}
+.gbtn svg{width:28px;height:28px}
+
+/* INTRO */
+.s-intro .glow.r{width:900px;height:700px;left:-300px;top:180px;opacity:0;animation:gl 2.6s ease .3s forwards}
+.s-intro .glow.b{width:900px;height:700px;right:-300px;top:180px;opacity:0;animation:gl 2.6s ease .5s forwards}
+@keyframes gl{to{opacity:.32}}
+.logo{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin-top:40px}
+.logo-the{font-family:var(--disp);font-size:54px;letter-spacing:.9em;margin-right:-.9em;color:var(--sub);opacity:0;animation:fu 1.2s var(--ease) .5s forwards}
+.logo-choice{font-family:var(--disp);font-size:330px;line-height:.92;letter-spacing:.04em;display:flex}
+.logo-choice span{display:inline-block;opacity:0;transform:translateY(60px) scaleY(1.2);filter:blur(20px);animation:lc 1.3s var(--ease) forwards;animation-delay:calc(.8s + var(--i)*90ms)}
+.logo-choice span.l{background:linear-gradient(180deg,#fff 30%,#ffd0d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-choice span.r{background:linear-gradient(180deg,#fff 30%,#cfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes lc{to{opacity:1;transform:none;filter:none}}
+.slit{position:relative;z-index:3;width:0;height:2px;margin:36px 0 34px;background:linear-gradient(90deg,var(--red),#fff 50%,var(--blue));animation:slit 1.6s var(--ease) 1.7s forwards;box-shadow:0 0 30px rgba(255,255,255,.4)}
+@keyframes slit{to{width:980px}}
+.intro-sub{position:relative;z-index:3;font-size:64px;font-weight:300;letter-spacing:.08em;opacity:0;animation:fu 1.2s var(--ease) 2.2s forwards}
+.intro-sub b{font-weight:800}
+.intro-meta{position:absolute;top:118px;left:0;right:0;text-align:center;z-index:3}
+.intro-foot{position:relative;z-index:3;margin-top:60px;display:flex;align-items:center;gap:40px}
+.intro-stat{font-family:var(--mono);font-size:18px;letter-spacing:.24em;color:var(--mute)}
+.intro-stat b{display:block;font-family:var(--disp);font-size:52px;font-weight:400;color:var(--txt);letter-spacing:.04em;margin-bottom:4px}
+.btn-start{position:relative;white-space:nowrap;height:96px;padding:0 70px;border-radius:999px;font-family:var(--disp);font-size:40px;letter-spacing:.3em;color:#000;background:var(--txt);overflow:hidden;transition:.2s var(--ease)}
+.btn-start::before{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(-120%);animation:shine 3s ease 4s infinite}
+@keyframes shine{50%,100%{transform:translateX(120%)}}
+.btn-start:hover{transform:scale(1.04);box-shadow:0 0 80px rgba(255,255,255,.35)}
+.btn-start span{position:relative;margin-right:-.3em}
+.flash{position:absolute;inset:0;z-index:95;background:#fff;pointer-events:none;animation:flash .7s ease forwards}
+@keyframes flash{from{opacity:.85}to{opacity:0}}
+
+/* REVEAL */
+.s-reveal .qnum{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:center;align-items:center;gap:0}
+.bignum{position:absolute;right:-30px;top:40px;font-family:var(--disp);font-size:560px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.06);z-index:1;opacity:0;animation:fi 2s ease .1s forwards}
+.qbox{position:absolute;left:150px;right:150px;top:210px;bottom:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
+.qtext{font-weight:800;letter-spacing:-.02em;line-height:1.32;max-width:1560px}
+.qline{width:0;height:1px;margin:0 auto 46px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:qline 1.2s var(--ease) .25s forwards}
+@keyframes qline{to{width:520px}}
+.opts{position:absolute;left:150px;right:150px;bottom:150px;height:220px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:3}
+.opt{position:relative;border-radius:26px;padding:30px 40px 30px 150px;display:flex;align-items:center;font-size:36px;font-weight:700;line-height:1.38;overflow:hidden;border:1px solid}
+.opt.a{background:linear-gradient(100deg,rgba(230,75,85,.22),rgba(230,75,85,.04));border-color:rgba(230,75,85,.45);opacity:0;animation:optL 1s var(--ease) forwards;animation-delay:var(--d)}
+.opt.b{background:linear-gradient(260deg,rgba(57,120,214,.24),rgba(57,120,214,.04));border-color:rgba(57,120,214,.5);opacity:0;animation:optR 1s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes optL{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes optR{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+.opt .L{position:absolute;left:36px;top:50%;transform:translateY(-50%);font-family:var(--disp);font-size:110px;line-height:1;font-weight:400}
+.opt.a .L{color:var(--red)} .opt.b .L{color:var(--blue)}
+.opt .team{position:absolute;right:30px;top:22px;font-family:var(--mono);font-size:15px;letter-spacing:.3em;opacity:.7}
+.vidbtn{position:absolute;right:56px;top:122px;z-index:8}
+
+/* MOVE */
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.half.a{left:0;background:linear-gradient(90deg,rgba(230,75,85,.30),rgba(230,75,85,.06) 70%,transparent)}
+.half.b{right:0;background:linear-gradient(270deg,rgba(57,120,214,.32),rgba(57,120,214,.06) 70%,transparent)}
+.half .huge{position:absolute;top:50%;transform:translateY(-54%);font-family:var(--disp);font-size:820px;line-height:1;opacity:.1}
+.half.a .huge{left:40px;color:var(--red)} .half.b .huge{right:40px;color:var(--blue)}
+.s-move .half{animation:halfIn 1.1s var(--ease) both}
+.s-move .half.a{--x:-100%} .s-move .half.b{--x:100%}
+@keyframes halfIn{from{transform:translateX(var(--x));opacity:0}}
+.mid-line{position:absolute;left:50%;top:340px;bottom:120px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.5),transparent);z-index:4}
+.mv-head{position:absolute;left:0;right:0;top:112px;text-align:center;z-index:6}
+.mv-head h2{font-size:56px;font-weight:800;letter-spacing:-.01em;margin-top:14px}
+.mv-q{font-size:26px;color:var(--sub);margin-top:14px;padding:0 260px;line-height:1.45;font-weight:500}
+.side{position:absolute;top:340px;width:50%;padding:0 110px;z-index:6;display:flex;flex-direction:column;gap:26px}
+.side.a{left:0;align-items:flex-start;text-align:left}
+.side.b{right:0;align-items:flex-end;text-align:right}
+.teamname{font-family:var(--disp);font-size:68px;letter-spacing:.06em;line-height:1}
+.side.a .teamname{color:var(--red)} .side.b .teamname{color:var(--blue)}
+.teamname small{font-family:var(--mono);font-size:18px;letter-spacing:.3em;color:var(--sub);margin-left:18px;vertical-align:18px}
+.side.b .teamname small{margin:0 18px 0 0}
+.side p.o{font-size:38px;font-weight:700;line-height:1.38;max-width:680px;min-height:106px}
+.cnt{display:flex;align-items:center;gap:18px}
+.cnt-btn{width:96px;height:96px;border-radius:24px;font-size:54px;font-weight:300;line-height:1;border:1px solid var(--line2);background:rgba(0,0,0,.35);display:grid;place-items:center;transition:.12s}
+.cnt-btn:active{transform:scale(.9);background:rgba(255,255,255,.12)}
+.cnt-num{min-width:0;height:150px;padding:0 20px;border-radius:28px;font-family:var(--disp);font-size:140px;line-height:1;background:rgba(0,0,0,.4);border:1px solid var(--line2);transition:.15s}
+.cnt.red .cnt-num{color:#fff;box-shadow:inset 0 0 0 2px rgba(230,75,85,.5),0 0 60px -10px rgba(230,75,85,.5)}
+.cnt.blue .cnt-num{color:#fff;box-shadow:inset 0 0 0 2px rgba(57,120,214,.55),0 0 60px -10px rgba(57,120,214,.55)}
+.cnt.neu .cnt-num{box-shadow:inset 0 0 0 1px var(--line2)}
+.cnt.sm .cnt-btn{width:72px;height:72px;font-size:40px;border-radius:18px}
+.cnt.sm .cnt-num{min-width:0;height:100px;font-size:84px;border-radius:20px}
+.cnt.xs .cnt-btn{width:58px;height:58px;font-size:34px;border-radius:14px}
+.cnt.xs .cnt-num{min-width:0;height:78px;font-size:60px;border-radius:16px}
+.cnt-num.bump{animation:bump .3s ease}
+input.cnt-num{text-align:center;color:inherit;outline:none;box-sizing:border-box;cursor:text;-webkit-user-select:text;user-select:text}
+.cnt.red input.cnt-num,.cnt.blue input.cnt-num{color:#fff}
+input.cnt-num::selection{background:rgba(255,255,255,.22);color:#fff}
+input.cnt-num:focus{border-color:var(--txt)!important;background:rgba(255,255,255,.06)}
+.cnt-num{width:220px}.cnt.sm .cnt-num{width:150px}.cnt.xs .cnt-num{width:110px}
+@keyframes bump{40%{transform:scale(1.08)}}
+.tugwrap{position:absolute;left:110px;right:110px;bottom:150px;z-index:6}
+.tug{position:relative;height:28px;border-radius:14px;overflow:hidden;background:#1a1c23;display:flex}
+.tug .tr{background:linear-gradient(90deg,#a8323b,var(--red));transition:width .8s var(--ease);height:100%}
+.tug .tb{background:linear-gradient(90deg,var(--blue),#2a5ba6);transition:width .8s var(--ease);height:100%;flex:1}
+.tug .half-mark{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:rgba(255,255,255,.75)}
+.tuglab{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.tuglab .pc{font-family:var(--disp);font-size:72px;line-height:1}
+.tuglab .pc small{font-size:36px;margin-left:4px;opacity:.7}
+.tuglab .pc.a{color:var(--red)} .tuglab .pc.b{color:var(--blue)}
+.tuglab .tot{font-family:var(--mono);font-size:20px;letter-spacing:.2em;color:var(--sub);text-align:center}
+.tuglab .tot b{color:var(--txt);font-size:28px}
+.tuglab .tot .warnc{color:var(--gold)}
+.mvtimer{position:absolute;left:50%;top:600px;transform:translate(-50%,-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mvtimer .ring{width:190px;height:190px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--disp);font-size:84px;box-shadow:0 0 0 14px rgba(8,9,13,.6)}
+.mvtimer .ring.run{border-color:var(--txt);animation:pulse 1s ease infinite}
+.mvtimer .vs{font-family:var(--disp);font-size:64px;color:var(--sub)}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(8,9,13,.6),0 0 60px rgba(255,255,255,.25)}}
+
+/* DEBATE */
+.qbar{position:absolute;left:56px;right:56px;top:104px;z-index:6;display:flex;align-items:center;gap:30px;padding:24px 34px;border-radius:22px;border:1px solid var(--line);background:rgba(20,22,29,.7)}
+.qbar .qbadge{flex:none;font-family:var(--disp);font-size:40px;color:var(--gold);line-height:1}
+.qbar p{font-size:30px;font-weight:700;line-height:1.4}
+.phases{position:absolute;left:56px;right:56px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;z-index:6}
+.ph{height:96px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;align-items:center;gap:18px;padding:0 26px;text-align:left;transition:.3s var(--ease)}
+.ph .n{font-family:var(--disp);font-size:38px;color:var(--dim);transition:.3s}
+.ph b{display:block;font-size:24px;font-weight:700;color:var(--sub)}
+.ph small{display:block;font-size:16px;color:var(--mute);margin-top:3px}
+.ph.on{background:rgba(255,255,255,.06);border-color:var(--c,#fff);box-shadow:0 0 0 1px var(--c,#fff),0 20px 60px -20px var(--c,#fff)}
+.ph.on .n{color:var(--c,#fff)} .ph.on b{color:#fff}
+.ph.done .n{color:var(--sub)}
+.deb-main{position:absolute;left:56px;right:56px;top:376px;bottom:226px;display:grid;grid-template-columns:1fr 620px 1fr;gap:30px;z-index:6;align-items:center}
+.deb-side{height:100%;border-radius:26px;padding:34px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;border:1px solid var(--line);transition:.5s var(--ease);opacity:.45}
+.deb-side .L{font-family:var(--disp);font-size:90px;line-height:1}
+.deb-side p{font-size:32px;font-weight:700;line-height:1.4}
+.deb-side small{font-family:var(--mono);font-size:16px;letter-spacing:.3em;color:var(--sub)}
+.deb-side.a .L{color:var(--red)} .deb-side.b .L{color:var(--blue)}
+.deb-side.a{background:linear-gradient(135deg,rgba(230,75,85,.16),transparent)}
+.deb-side.b{background:linear-gradient(225deg,rgba(57,120,214,.18),transparent);text-align:right}
+.deb-side.lit{opacity:1;transform:scale(1.02)}
+.deb-side.a.lit{border-color:rgba(230,75,85,.6);box-shadow:0 0 80px -20px var(--red)}
+.deb-side.b.lit{border-color:rgba(57,120,214,.65);box-shadow:0 0 80px -20px var(--blue)}
+.timer{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tring{position:relative;width:310px;height:310px}
+.tring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:8}
+.tring .bgc{stroke:rgba(255,255,255,.07)}
+.tring .fgc{stroke:var(--c,#fff);stroke-linecap:round;transition:stroke-dashoffset .3s linear,stroke .4s;filter:drop-shadow(0 0 14px var(--c,#fff))}
+.tring .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tring .tt b{font-family:var(--disp);font-size:120px;font-weight:400;line-height:1;letter-spacing:.02em}
+.tring .tt span{font-family:var(--mono);font-size:16px;letter-spacing:.3em;color:var(--mute);margin-top:8px}
+.tring.low .tt b{color:var(--red);animation:blink 1s steps(2) infinite}
+.tring.over .tt b{color:var(--red)}
+@keyframes blink{50%{opacity:.45}}
+.tctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tctl .gbtn{height:60px;font-size:20px;padding:0 22px;border-radius:16px}
+.tpre{display:flex;gap:8px;align-items:center}
+.tpre .gbtn{height:52px;font-size:18px;padding:0 18px;border-radius:14px}
+.frames{position:absolute;left:0;right:0;bottom:140px;margin:0 auto;width:max-content;z-index:7;display:flex;gap:14px}
+.framebox{position:absolute;left:50%;transform:translateX(-50%);bottom:226px;z-index:20;width:1300px;padding:36px 44px;border-radius:24px;background:rgba(14,16,21,.96);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:fu .4s var(--ease)}
+.framebox h4{font-family:var(--mono);font-size:16px;letter-spacing:.3em;color:var(--gold);margin-bottom:18px}
+.framebox li{list-style:none;font-size:30px;line-height:1.5;padding:12px 0;border-top:1px solid var(--line)}
+.framebox li u{text-decoration:none;color:var(--mute);border-bottom:2px dashed var(--dim);padding:0 30px}
+
+/* RETHINK */
+.s-rethink h1{font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.s-rethink .rt-head{position:absolute;left:0;right:0;top:130px;text-align:center;z-index:6}
+.s-rethink .rt-head p{font-size:28px;color:var(--sub);margin-top:22px;font-weight:500}
+.rt-grid{position:absolute;left:80px;right:80px;top:420px;bottom:150px;display:grid;grid-template-columns:1fr 560px 1fr;gap:30px;z-index:6}
+.rt-col{border-radius:26px;border:1px solid var(--line);padding:34px 40px;display:flex;flex-direction:column;justify-content:center;gap:70px;background:rgba(14,16,21,.6)}
+.rt-col.a{border-color:rgba(230,75,85,.35);background:linear-gradient(160deg,rgba(230,75,85,.14),rgba(14,16,21,.5))}
+.rt-col.b{border-color:rgba(57,120,214,.4);background:linear-gradient(200deg,rgba(57,120,214,.16),rgba(14,16,21,.5))}
+.rt-col .tn{font-family:var(--disp);font-size:46px;letter-spacing:.06em}
+.rt-col.a .tn{color:var(--red)} .rt-col.b .tn{color:var(--blue)}
+.rt-col .tn small{font-family:var(--kr);font-size:22px;color:var(--sub);letter-spacing:0;margin-left:14px;font-weight:600}
+.flow{display:flex;align-items:center;gap:24px}
+.flow .from{font-family:var(--disp);font-size:80px;color:var(--mute);line-height:1}
+.flow .from small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:.24em;margin-bottom:8px}
+.flow .arr{font-size:46px;color:var(--dim)}
+.rt-mid{display:flex;flex-direction:column;gap:18px;justify-content:center;align-items:center;border-radius:26px;border:1px dashed var(--line2);padding:26px}
+.rt-mid h4{font-family:var(--mono);font-size:16px;letter-spacing:.3em;color:var(--mute)}
+.mvrow{display:flex;align-items:center;gap:18px;width:100%;justify-content:space-between}
+.mvrow .lab{font-family:var(--disp);font-size:30px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.mvrow .lab i{font-style:normal;color:var(--sub);font-size:26px}
+.chg{font-size:26px;color:var(--sub);text-align:center}
+.chg b{font-family:var(--disp);font-size:56px;color:var(--gold);font-weight:400;margin:0 6px;vertical-align:-6px}
+.manual{font-size:15px;color:var(--gold);font-family:var(--mono);letter-spacing:.1em}
+.linkbtn{font-size:17px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+
+/* RESULT */
+.s-result .glow.r{width:900px;height:900px;left:-350px;top:100px;opacity:.0;animation:gl2 2s ease .2s forwards}
+.s-result .glow.b{width:900px;height:900px;right:-350px;top:100px;opacity:0;animation:gl2 2s ease .2s forwards}
+@keyframes gl2{to{opacity:.28}}
+.sweep{position:absolute;top:-200px;width:300px;height:1600px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transform:rotate(18deg);z-index:2;animation:sweep 2.4s ease .1s both}
+@keyframes sweep{from{left:-400px}to{left:2200px}}
+.res-head{position:absolute;left:0;right:0;top:108px;text-align:center;z-index:6}
+.res-head h2{font-family:var(--disp);font-weight:400;font-size:120px;letter-spacing:.08em;line-height:1;margin-top:16px}
+.res-head p{font-size:26px;color:var(--sub);margin:18px auto 0;max-width:1400px;line-height:1.45}
+.res-nums{position:absolute;left:110px;right:110px;top:400px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6}
+.res-num{display:flex;flex-direction:column;gap:6px}
+.res-num.b{align-items:flex-end;text-align:right}
+.res-num .lbl{font-family:var(--mono);font-size:18px;letter-spacing:.3em;color:var(--sub)}
+.res-num .pct{font-family:var(--disp);font-size:230px;line-height:.9}
+.res-num .pct small{font-size:100px;opacity:.6;margin-left:6px}
+.res-num.a .pct{color:var(--red);text-shadow:0 0 80px rgba(230,75,85,.45)}
+.res-num.b .pct{color:var(--blue);text-shadow:0 0 80px rgba(57,120,214,.45)}
+.res-num .ppl{font-size:30px;font-weight:700}
+.res-num .ppl em{font-style:normal;font-family:var(--mono);font-size:18px;color:var(--mute);margin-left:12px;font-weight:400}
+.res-num .opt-t{font-size:22px;color:var(--sub);max-width:640px;line-height:1.4}
+.res-bar{position:absolute;left:110px;right:110px;top:745px;z-index:6}
+.res-bar .tug{height:40px;border-radius:20px}
+.res-bar .ini{position:absolute;top:-30px;transform:translateX(-50%);font-family:var(--mono);font-size:14px;letter-spacing:.2em;color:var(--sub);transition:left .8s var(--ease);white-space:nowrap}
+.res-bar .ini::after{content:"";position:absolute;left:50%;top:22px;width:2px;height:56px;background:var(--silver);opacity:.6}
+.res-foot{position:absolute;left:0;right:0;top:822px;display:flex;justify-content:center;gap:20px;z-index:6}
+.pill{display:flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;border:1px solid var(--line2);background:rgba(14,16,21,.75);font-size:22px;color:var(--sub);opacity:0;animation:fu .8s var(--ease) forwards;animation-delay:var(--d)}
+.pill b{color:var(--txt);font-size:26px}
+.pill .up{color:#7ee2a0} .pill .dn{color:#ff9aa1}
+.nojudge{position:absolute;left:0;right:0;top:912px;text-align:center;z-index:6;font-size:21px;color:var(--gold)}
+.res-num.b .ppl em{margin:0 14px 0 0}
+
+/* INSIGHT */
+.s-insight .ins-head{position:absolute;left:110px;right:110px;top:120px;z-index:6;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.ins-head h2{white-space:nowrap;font-family:var(--disp);font-weight:400;font-size:84px;letter-spacing:.05em;line-height:1}
+.ins-head h2 span{color:var(--gold)}
+.ins-head p{font-size:22px;color:var(--sub);max-width:740px;text-align:right;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ins-grid{position:absolute;left:110px;right:110px;top:290px;bottom:150px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;gap:26px;z-index:6}
+.icard{border-radius:24px;border:1px solid var(--line);background:rgba(20,22,29,.72);padding:34px 40px;position:relative;overflow:hidden}
+.icard h5{font-family:var(--mono);font-size:15px;letter-spacing:.3em;color:var(--mute);margin-bottom:16px;font-weight:600}
+.icard .concept{font-size:40px;font-weight:800;margin-bottom:14px;letter-spacing:-.01em}
+.icard p{font-size:26px;line-height:1.62;color:#dfe1e7}
+.icard.decl{display:flex;flex-direction:column;border-color:rgba(207,174,110,.4);background:linear-gradient(160deg,rgba(207,174,110,.12),rgba(20,22,29,.7))}
+.icard.decl h5{color:var(--gold)}
+.icard.decl .art{font-size:34px;font-weight:800;margin-bottom:12px;color:#f1dfb8}
+.icard.decl .also{font-size:19px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid rgba(207,174,110,.25)}
+.icard.vals{grid-column:1/2}
+.vs-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-bottom:16px}
+.vs-row .v{padding:20px 24px;border-radius:16px;font-size:28px;font-weight:800;line-height:1.3;text-align:center}
+.vs-row .v.a{background:rgba(230,75,85,.16);border:1px solid rgba(230,75,85,.45);color:#ffc9cd}
+.vs-row .v.b{background:rgba(57,120,214,.18);border:1px solid rgba(57,120,214,.5);color:#cfe0ff}
+.vs-row .x{font-family:var(--disp);font-size:40px;color:var(--mute)}
+.icard.think{display:flex;flex-direction:column;justify-content:center}
+.icard.think q{font-size:38px;font-weight:700;line-height:1.45;quotes:"“" "”"}
+.icard.think q::before,.icard.think q::after{color:var(--gold)}
+
+/* SURVEY */
+.sv-head{position:absolute;left:110px;right:110px;top:120px;z-index:6}
+.sv-head h2{font-size:64px;font-weight:800;line-height:1.3;margin-top:24px;letter-spacing:-.02em;max-width:1600px}
+.sv-scale{position:absolute;left:110px;right:110px;top:400px;bottom:220px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;z-index:6}
+.sv-col{border-radius:24px;border:1px solid var(--line);background:rgba(20,22,29,.6);padding:26px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden}
+.sv-col .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(207,174,110,.22),rgba(207,174,110,.02));transition:height .5s var(--ease);z-index:0}
+.sv-col>*{position:relative;z-index:1}
+.sv-col .sc{font-family:var(--disp);font-size:80px;line-height:1}
+.sv-col .sl{font-size:22px;color:var(--sub);font-weight:600;text-align:center}
+.sv-foot{position:absolute;left:110px;right:110px;bottom:150px;display:flex;justify-content:flex-end;gap:40px;z-index:6;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--sub)}
+.sv-foot b{color:var(--txt);font-size:30px;font-family:var(--disp);letter-spacing:.04em;font-weight:400;margin-left:10px}
+.sv3{position:absolute;left:110px;right:110px;top:400px;bottom:230px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;z-index:6}
+.sv3 .col{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line2);background:rgba(20,22,29,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.sv3 .col::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.sv3 .col .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,color-mix(in srgb,var(--c) 22%,transparent),transparent);transition:height .5s var(--ease);z-index:0}
+.sv3 .col>*{position:relative;z-index:1}
+.sv3 .lb{font-size:48px;font-weight:800;color:var(--c)}
+.sv3 .pc{font-family:var(--disp);font-size:44px;color:var(--sub)}
+.sv3 .auto{font-size:18px;color:var(--mute);height:24px}
+.sv3 .auto button{color:var(--gold);text-decoration:underline;text-underline-offset:4px;font-size:18px}
+.stk{display:flex;height:18px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.05);flex:1}
+.stk i{display:block;height:100%;width:0;transition:width 1.4s var(--ease)}
+.stk .ag{background:var(--gold)} .stk .un{background:var(--silver);opacity:.45} .stk .dn{background:#3a3e48}
+.legend{display:flex;gap:22px;font-size:17px;color:var(--sub)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:var(--c);vertical-align:-1px}
+.svi-list{margin-top:36px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.svi-list div{font-size:27px;line-height:1.4;padding:13px 26px;border-left:3px solid var(--gold);background:rgba(255,255,255,.03);border-radius:0 14px 14px 0}
+.svi-list div i{font-style:normal;font-family:var(--disp);color:var(--gold);margin-right:18px}
+.cmp{position:absolute;left:110px;right:110px;top:300px;bottom:150px;display:grid;grid-template-columns:1fr 470px;gap:40px;z-index:6}
+.cmp-rows{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cmp-row{display:grid;grid-template-columns:1fr 470px 100px;gap:26px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cmp-row p{font-size:24px;line-height:1.4;font-weight:600}
+.cmp-row p i{font-style:normal;font-family:var(--disp);color:var(--gold);margin-right:12px}
+.bars2{display:flex;flex-direction:column;gap:8px}
+.bar2{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:15px;color:var(--mute)}
+.bar2 .tr2{flex:1;height:16px;background:rgba(255,255,255,.05);border-radius:8px;overflow:hidden}
+.bar2 .tr2 i{display:block;height:100%;border-radius:8px;width:0;transition:width 1.4s var(--ease)}
+.bar2.pre .tr2 i{background:var(--silver);opacity:.55}
+.bar2.post .tr2 i{background:linear-gradient(90deg,#b08e4f,var(--gold))}
+.bar2 b{width:46px;text-align:right;color:var(--txt);font-weight:600}
+.delta{font-family:var(--disp);font-size:40px;text-align:right}
+.delta.up{color:#7ee2a0} .delta.dn{color:#ff9aa1} .delta.eq{color:var(--mute)}
+.cmp-side{border-radius:24px;border:1px solid rgba(207,174,110,.35);background:linear-gradient(170deg,rgba(207,174,110,.1),rgba(20,22,29,.7));padding:40px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.cmp-side .big{display:flex;align-items:center;gap:20px}
+.cmp-side .big div{display:flex;flex-direction:column}
+.cmp-side .big small{font-family:var(--mono);font-size:15px;letter-spacing:.3em;color:var(--mute)}
+.cmp-side .big b{font-family:var(--disp);font-size:76px;font-weight:400;line-height:1}
+.cmp-side .big .pre b{color:var(--silver);opacity:.7}
+.cmp-side .big .post b{color:var(--gold)}
+.cmp-side .big .arr{font-size:50px;color:var(--dim)}
+.cmp-side .disc{font-size:18px;line-height:1.65;color:var(--sub);border-top:1px solid var(--line);padding-top:20px}
+
+/* SUMMARY */
+.sum-head{position:absolute;left:110px;right:110px;top:118px;z-index:6;display:flex;justify-content:space-between;align-items:flex-end}
+.sum-head h2{font-family:var(--disp);font-weight:400;font-size:100px;letter-spacing:.05em;line-height:1}
+.sum-stats{display:flex;gap:46px}
+.sum-stats div{text-align:right}
+.sum-stats small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:.24em;color:var(--mute)}
+.sum-stats b{font-family:var(--disp);font-size:72px;font-weight:400;line-height:1.05}
+.sum-cats{position:absolute;left:110px;right:110px;top:290px;display:flex;gap:10px;z-index:6}
+.sum-cats span{flex:1;padding:12px 10px;border-radius:12px;border:1px solid var(--line);font-size:16px;color:var(--mute);text-align:center;font-weight:600}
+.sum-cats span.on{border-color:rgba(207,174,110,.5);color:#f1dfb8;background:rgba(207,174,110,.08)}
+.sum-cats span em{font-style:normal;font-family:var(--mono);margin-left:6px;color:var(--gold)}
+.sum-table{position:absolute;left:110px;right:110px;top:370px;bottom:250px;overflow:auto;z-index:6}
+.sum-row{display:grid;grid-template-columns:70px 1fr 380px 160px;gap:26px;align-items:center;padding:16px 6px;border-bottom:1px solid var(--line)}
+.sum-row.h{font-family:var(--mono);font-size:14px;letter-spacing:.2em;color:var(--mute);padding-top:0;position:sticky;top:0;background:var(--bg);z-index:2}
+.sum-row .n{font-family:var(--disp);font-size:40px;color:var(--sub)}
+.sum-row .q small{display:block;font-size:15px;color:var(--gold);margin-bottom:4px;font-weight:600}
+.sum-row .q p{font-size:22px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini{display:flex;flex-direction:column;gap:7px}
+.mini .ml{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--mute)}
+.mini .ml .tug{height:12px;border-radius:6px;flex:1}
+.mini .ml .tug .half-mark{display:none}
+.mini .ml span{width:74px}
+.mini .ml b{width:70px;color:var(--txt);text-align:right;font-weight:600}
+.sum-row .ch{font-family:var(--disp);font-size:44px;text-align:center;color:var(--gold)}
+.sum-row .ch small{display:block;font-family:var(--kr);font-size:15px;color:var(--mute)}
+.sum-act{position:absolute;left:110px;right:110px;bottom:140px;display:flex;gap:16px;justify-content:center;z-index:6}
+
+/* OUTRO */
+.s-outro h1{font-family:var(--disp);font-weight:400;font-size:170px;letter-spacing:.06em;line-height:1;position:relative;z-index:3}
+.s-outro h1 span{background:linear-gradient(90deg,var(--red),#fff 50%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-outro blockquote{position:relative;z-index:3;font-size:40px;font-weight:300;line-height:1.6;margin-top:50px;max-width:1300px}
+.s-outro blockquote b{font-weight:800}
+.s-outro cite{display:block;margin-top:24px;font-style:normal;font-family:var(--mono);font-size:18px;letter-spacing:.3em;color:var(--gold)}
+
+/* OVERLAYS (inside stage) */
+.ov{position:absolute;inset:0;z-index:80;background:rgba(3,4,6,.82);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;animation:fade .3s}
+.pad{width:560px;padding:40px;border-radius:30px;background:#111319;border:1px solid var(--line2);animation:pop .35s var(--ease)}
+.pad h4{font-size:26px;color:var(--sub);margin-bottom:14px;font-weight:600}
+.pad .disp{height:150px;border-radius:20px;background:#000;border:1px solid var(--line2);display:flex;align-items:center;justify-content:flex-end;padding:0 34px;font-family:var(--disp);font-size:120px;margin-bottom:22px}
+.pad .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pad .keys button{height:96px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-family:var(--disp);font-size:46px;transition:.1s}
+.pad .keys button:active{background:rgba(255,255,255,.18);transform:scale(.95)}
+.pad .keys button.ok{background:var(--txt);color:#000;font-family:var(--kr);font-size:28px;font-weight:800}
+.pad .keys button.fn{font-family:var(--kr);font-size:26px;font-weight:700;color:var(--sub)}
+.menu{width:1400px;max-height:900px;padding:46px 50px;border-radius:30px;background:#0f1116;border:1px solid var(--line2);display:flex;flex-direction:column;gap:26px;animation:pop .35s var(--ease)}
+.menu-h{display:flex;justify-content:space-between;align-items:center}
+.menu-h h3{font-family:var(--disp);font-weight:400;font-size:56px;letter-spacing:.06em}
+.menu-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:8px}
+.mi{display:grid;grid-template-columns:80px 1fr auto;gap:22px;align-items:center;padding:16px 20px;border-radius:18px;border:1px solid var(--line);text-align:left;transition:.15s}
+.mi:hover{background:rgba(255,255,255,.04)}
+.mi.cur{border-color:var(--gold);background:rgba(207,174,110,.06)}
+.mi .n{font-family:var(--disp);font-size:36px;color:var(--sub)}
+.mi p{font-size:22px;font-weight:600;line-height:1.35}
+.mi p small{display:block;font-size:15px;color:var(--mute);font-weight:500;margin-bottom:3px}
+.mi .steps{display:flex;gap:6px}
+.mi .steps button{height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);font-size:16px;font-weight:600;color:var(--sub)}
+.mi .steps button:hover{background:var(--txt);color:#000}
+.mi .steps button.dn{border-color:rgba(207,174,110,.4);color:var(--gold)}
+.menu-act{display:flex;gap:12px;flex-wrap:wrap}
+.video-ov{flex-direction:column;gap:24px;padding:60px}
+.video-ov .vq{font-size:30px;font-weight:700;max-width:1500px;text-align:center;line-height:1.45}
+.video-ov .vq small{display:block;font-family:var(--mono);font-size:16px;letter-spacing:.3em;color:var(--gold);margin-bottom:10px;font-weight:600}
+.vframe{width:1280px;height:720px;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line2);position:relative}
+.vframe iframe{width:100%;height:100%;border:0}
+.vframe .off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:28px;color:var(--sub);text-align:center;line-height:1.6}
+.vrow{display:flex;gap:14px}
+.gconfirm{width:820px;padding:50px;border-radius:30px;background:#111319;border:1px solid var(--line2);animation:pop .3s var(--ease)}
+.gconfirm p{font-size:34px;line-height:1.55;font-weight:600;white-space:pre-line}
+.gconfirm .row{justify-content:flex-end;margin-top:40px;gap:14px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ TEACHER CONSOLE ============ -->
+<div id="teacher">
+  <header class="t-head">
+    <div class="t-brand" id="brandHome" title="소개 화면" style="cursor:pointer"><b>THE <i>CH</i>OI<em>CE</em></b><span>TEACHER CONSOLE</span></div>
+    <nav class="t-tabs" id="ttabs">
+      <button class="t-tab on" data-tab="home">수업 준비</button>
+      <button class="t-tab" data-tab="bank">질문 관리</button>
+      <button class="t-tab" data-tab="records">수업 기록</button>
+    </nav>
+    <div class="t-actions">
+      <button class="btn hidden" id="btnResume">이어하기</button>
+      <button class="btn go" id="btnStart">게임 시작 ▶</button>
+    </div>
+  </header>
+  <main id="tmain"></main>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="game" class="hidden">
+  <div id="stage">
+    <div class="vign"></div>
+    <div id="slides"></div>
+    <div class="g-top">
+      <div class="g-mark"><i></i>THE CHOICE</div>
+      <div class="g-crumb" id="gCrumb"></div>
+      <div class="g-tools">
+        <button class="g-ic" id="gMenu" title="질문 목록 / 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <button class="g-ic" id="gFull" title="전체화면 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="g-ic" id="gExit" title="교사 화면으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="g-bot">
+      <button class="g-nav" id="gPrev" title="이전 (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="g-prog">
+        <div class="g-stepper" id="gStepper"></div>
+        <div class="g-bar"><i id="gBar"></i></div>
+      </div>
+      <button class="g-nav next" id="gNext" title="다음 (→ / Enter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div id="ovl"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const CATS=[
+ {name:'장애인의 권리',en:'DISABILITY RIGHTS'},
+ {name:'노인의 권리',en:'RIGHTS OF OLDER PERSONS'},
+ {name:'성평등과 여성의 권리',en:'GENDER EQUALITY'},
+ {name:'아동의 권리',en:'CHILDREN’S RIGHTS'},
+ {name:'이주민과 난민의 권리',en:'MIGRANTS & REFUGEES'},
+ {name:'노동자의 권리',en:'WORKERS’ RIGHTS'},
+ {name:'자유와 사생활의 권리',en:'FREEDOM & PRIVACY'},
+ {name:'평등과 정의',en:'EQUALITY & JUSTICE'}
+];
+const catEn=n=>(CATS.find(c=>c.name===n)||{en:'HUMAN RIGHTS'}).en;
+const [C1,C2,C3,C4,C5,C6,C7,C8]=CATS.map(c=>c.name);
+
+const A1="제1조 · 자유와 평등\n모든 사람은 태어날 때부터 자유롭고, 똑같이 존엄하며 평등한 권리를 가진다.";
+const A2="제2조 · 차별받지 않을 권리\n모든 사람은 성별, 피부색, 언어, 종교, 출신 등 어떤 이유로도 차별받지 않고 이 선언의 모든 권리를 누릴 수 있다.";
+const A3="제3조 · 생명과 안전\n모든 사람은 생명을 지키고, 자유롭고, 안전하게 살 권리가 있다.";
+const A5="제5조 · 고문 금지\n누구도 고문을 당하거나 잔인하고 비인간적인 대우나 벌을 받아서는 안 된다.";
+const A7="제7조 · 법 앞의 평등\n모든 사람은 법 앞에서 평등하며, 차별 없이 똑같이 보호받을 권리가 있다.";
+const A12="제12조 · 사생활의 보호\n누구도 자신의 사생활, 가족, 집, 통신을 함부로 간섭받지 않으며, 이런 간섭으로부터 법의 보호를 받을 권리가 있다.";
+const A13="제13조 · 이동의 자유\n모든 사람은 자기 나라 안에서 자유롭게 이동하고 살 곳을 정할 권리가 있다.";
+const A14="제14조 · 피난처를 구할 권리\n모든 사람은 박해를 피해 다른 나라에서 피난처를 구하고 보호받을 권리가 있다.";
+const A17="제17조 · 재산을 가질 권리\n모든 사람은 혼자 또는 다른 사람과 함께 재산을 가질 수 있으며, 누구도 재산을 함부로 빼앗기지 않는다.";
+const A19="제19조 · 의견과 표현의 자유\n모든 사람은 자유롭게 생각하고 의견을 말할 권리가 있으며, 정보와 생각을 찾고 받고 전할 자유가 있다.";
+const A22="제22조 · 사회보장을 받을 권리\n모든 사람은 사회의 한 사람으로서 사회보장을 받고, 존엄하게 살아가는 데 필요한 권리를 누릴 수 있다.";
+const A23="제23조 · 일할 권리\n모든 사람은 일할 권리, 공정하고 안전한 조건에서 일할 권리, 노동조합을 만들고 가입할 권리가 있다.";
+const A24="제24조 · 휴식과 여가\n모든 사람은 쉬고 여가를 즐길 권리가 있으며, 노동 시간은 적당하게 제한되어야 한다.";
+const A25="제25조 · 건강하게 생활할 권리\n모든 사람은 건강하고 안정된 생활을 할 권리가 있으며, 아프거나 장애가 있거나 나이가 들어도 보호받을 권리가 있다. 어머니와 어린이는 특별한 보살핌을 받아야 한다.";
+const A26="제26조 · 교육받을 권리\n모든 사람은 교육받을 권리가 있다. 교육은 사람의 인격을 충분히 키우고, 인권과 자유를 존중하는 마음을 기르는 것을 목표로 한다.";
+const A29="제29조 · 권리와 책임\n모든 사람은 공동체에 대한 책임이 있다. 권리를 누릴 때 다른 사람의 권리와 자유를 존중해야 하며, 이를 위해서만 법으로 제한될 수 있다.";
+
+function D(id,category,question,optionA,optionB,values,discussionPoint,concept,humanRightsInsight,relatedDeclaration,thinkMore,extra){
+  return Object.assign({id,category,question,optionA,optionB,values,discussionPoint,concept,humanRightsInsight,relatedDeclaration,thinkMore,
+    videoUrl:'',videoTitle:'',preVideoQuestion:'',postVideoQuestion:''},extra||{});
+}
+const DEFAULT_QUESTIONS=[
+D('q01',C1,'장애 학생 한 명을 위해 수학여행 장소를 변경해야 한다면, 전체 학생의 계획이 달라지더라도 변경해야 할까?','변경해야 한다.','기존 계획을 유지해야 한다.',['모두 함께 참여할 권리','다수가 정한 계획과 기대'],'한 친구가 함께할 권리와 여러 친구들이 원래 기대했던 계획이 부딪힙니다.','합리적 배려와 참여할 권리','장애가 있어도 친구들과 똑같이 학교 활동에 참여할 권리가 있습니다. 이를 위해 환경을 조금 바꾸는 것을 ‘합리적 배려’라고 해요. 동시에 다른 친구들의 기대와 준비도 소중합니다. 두 가지를 함께 지킬 방법이 있는지 찾아보는 것이 중요해요.',A2+'\n함께 보기 · 유엔 장애인권리협약 제30조(문화·여가·체육 활동에 참여할 권리)','장소를 바꾸지 않고도 모두가 함께할 수 있는 방법은 없을까?'),
+D('q02',C1,'휠체어 이용 학생이 이용할 수 있도록 학교에 엘리베이터를 설치해야 한다면, 다른 교육시설 예산을 줄여야 한다. 그래도 설치해야 할까?','설치해야 한다.','다른 예산을 우선해야 한다.',['이동하고 배울 권리','한정된 예산의 공정한 사용'],'모두가 건물을 이용할 권리와, 한정된 돈을 여러 학생을 위해 나눠 써야 하는 현실이 부딪힙니다.','접근성과 유니버설 디자인','교실에 갈 수 없다면 배울 권리도 누리기 어렵습니다. 그래서 건물에 누구나 들어가고 이동할 수 있게 하는 ‘접근성’이 중요해요. 엘리베이터는 다친 친구, 어르신, 무거운 짐을 든 사람에게도 도움이 됩니다. 하지만 예산은 한정되어 있어 무엇을 먼저 할지 정하는 고민도 필요해요.',A26+'\n함께 보기 · 유엔 장애인권리협약 제9조(접근성)','엘리베이터는 정말 휠체어 이용 학생에게만 필요한 시설일까?'),
+D('q03',C1,'장애가 있는 학생에게 시험 시간을 더 준다면, 다른 학생들에게 불공평한 것일까?','불공평하지 않다.','불공평하다.',['출발선을 맞추는 공정','모두 같은 규칙의 공정'],'‘모두에게 똑같이’와 ‘각자에게 필요한 만큼’ 중 무엇이 공정한지가 부딪힙니다.','형식적 평등과 실질적 평등','모두에게 같은 조건을 주는 것이 오히려 불공평할 때가 있습니다. 실력을 제대로 보여 줄 수 있도록 출발선을 맞춰 주는 것을 ‘실질적 평등’이라고 해요. 하지만 지원이 얼마나, 어떤 기준으로 필요한지에 대해서는 모두가 납득할 수 있는 약속이 필요합니다.',A7,'‘똑같이’와 ‘공평하게’는 어떻게 다를까?'),
+D('q04',C1,'장애인 전용 주차 공간이 비어 있고 일반 주차 공간이 없다면, 일반 운전자가 잠시 주차해도 될까?','잠시라면 가능하다.','어떤 경우에도 안 된다.',['약자를 위한 약속','상황에 따른 융통성'],'꼭 필요한 사람을 위해 비워 둔 약속과, 지금 비어 있는 공간을 쓰고 싶은 마음이 부딪힙니다.','이동할 권리','장애인 전용 주차 공간은 단순한 친절이 아니라, 장애인이 자유롭게 이동할 수 있도록 보장하는 권리입니다. 우리나라에서는 법으로 정해져 있어 지키지 않으면 과태료를 내야 해요. ‘잠깐’ 사이에도 꼭 필요한 사람이 올 수 있다는 점을 생각해 봐야 합니다.',A13+'\n함께 보기 · 유엔 장애인권리협약 제20조(개인의 이동)','‘잠깐이면 괜찮다’는 생각을 모두가 한다면 어떻게 될까?'),
+D('q05',C2,'버스에 노약자석이 비어 있다면 젊은 사람은 앉지 않는 것이 맞을까?','앉지 않아야 한다.','비어 있다면 앉아도 된다.',['필요한 사람을 위한 배려','빈 자리의 효율적 사용'],'필요한 사람을 위해 비워 두는 배려와, 비어 있는 자리를 쓰는 것이 합리적이라는 생각이 부딪힙니다.','이동 약자를 위한 배려','노약자석은 어르신, 장애인, 임산부, 아이와 함께 탄 사람처럼 서 있기 힘든 사람을 위한 자리입니다. 비어 있을 때 앉는 것이 법을 어기는 일은 아니에요. 하지만 겉으로는 잘 보이지 않는 어려움을 가진 사람도 있다는 점을 함께 생각해 봐야 합니다.',A25,'겉으로 보이지 않는 어려움을 가진 사람은 어떻게 배려할 수 있을까?'),
+D('q06',C2,'노인들의 편의를 위해 키오스크 대신 직원이 주문을 받는 창구를 반드시 운영해야 할까?','반드시 운영해야 한다.','모든 사람이 키오스크에 적응하도록 해야 한다.',['디지털 소외 없이 이용할 권리','변화와 효율'],'누구나 불편 없이 서비스를 이용할 권리와, 새로운 기술에 맞춰 변화해야 한다는 생각이 부딪힙니다.','디지털 격차','기술이 빠르게 바뀌면서 디지털 기기를 쓰기 어려운 사람들이 생기는데, 이를 ‘디지털 격차’라고 해요. 기술 발전이 누군가를 소외시키지 않도록 하는 것이 중요합니다. 한편 배우고 적응할 수 있도록 돕는 것도 존중의 한 방법이 될 수 있어요.',A22,'누구나 쉽게 쓸 수 있는 키오스크는 어떤 모습일까?'),
+D('q07',C2,'치매 노인이 위험한 행동을 반복한다면, 본인의 동의 없이 외출을 제한해도 될까?','안전을 위해 제한할 수 있다.','본인의 자유를 존중해야 한다.',['생명과 안전','스스로 결정할 자유'],'다치지 않도록 보호하는 것과, 스스로 결정하고 움직일 자유가 부딪힙니다.','자기결정권과 보호','누구나 자신의 삶을 스스로 결정할 권리인 ‘자기결정권’이 있습니다. 하지만 판단이 어려운 상황에서는 안전을 위한 보호도 필요해요. 인권의 관점에서는 제한을 최소한으로 하고, 본인의 뜻을 최대한 존중하는 방법을 함께 찾는 것이 중요합니다.',A3,'안전도 지키고 자유도 지킬 수 있는 방법은 무엇일까?'),
+D('q08',C3,'남학생과 여학생이 체육대회에서 같은 종목에 반드시 참여해야 할까?','성별에 관계없이 동일하게 참여해야 한다.','개인의 체력과 선호에 따라 선택해야 한다.',['성별 고정관념 없애기','개인의 차이와 선택 존중'],'성별로 나누지 않는 평등과, 한 사람 한 사람의 차이와 선택을 존중하는 것이 부딪힙니다.','성별 고정관념','‘여자는 피구, 남자는 축구’처럼 성별에 따라 할 일을 정해 두는 생각을 ‘성별 고정관념’이라고 해요. 성평등은 성별 때문에 기회가 제한되지 않는 것입니다. 동시에 같은 성별 안에서도 사람마다 체력과 좋아하는 것이 다르다는 점도 생각해 봐야 해요.',A2,'성별이 아니라 무엇을 기준으로 종목을 정하면 좋을까?'),
+D('q09',C3,'여학생이 이용하는 학교 화장실에 생리용품을 무료로 비치하는 것은 공정한 정책일까?','공정하다.','모든 학생에게 동일한 혜택을 줘야 공정하다.',['필요에 따른 지원','모두에게 같은 혜택'],'꼭 필요한 사람에게 주는 지원과, 모두에게 똑같은 혜택을 주는 것 중 무엇이 공정한지가 부딪힙니다.','건강권과 실질적 평등','생리는 자연스러운 몸의 변화이고, 생리용품이 없어 학교 생활이 어려워진다면 건강하게 배울 권리가 위협받습니다. 그래서 필요한 사람에게 필요한 것을 주는 지원이 공정하다는 생각이 있어요. 한편 다른 학생에게도 필요한 지원이 있는지 함께 살펴볼 수 있습니다.',A25+'\n함께 보기 · 제26조(교육받을 권리)','모두에게 ‘같은 것’을 주는 것과 각자에게 ‘필요한 것’을 주는 것, 언제 어느 쪽이 더 공정할까?'),
+D('q10',C3,'여성이라는 이유로 위험한 야간 근무에서 제외하는 것은 보호일까, 차별일까?','보호를 위한 조치다.','기회를 빼앗는 차별이다.',['안전한 노동환경','일할 기회의 평등'],'위험으로부터 보호하려는 마음과, 성별 때문에 기회를 잃지 않을 권리가 부딪힙니다.','보호와 차별의 경계','좋은 뜻으로 한 ‘보호’가 누군가에게는 기회를 빼앗는 ‘차별’이 될 수 있습니다. 위험한 일이라면 사실 모든 사람에게 위험하죠. 그래서 특정 성별을 빼는 대신 일하는 환경을 안전하게 바꾸자는 의견도 있어요.',A23+'\n함께 보기 · 제2조(차별받지 않을 권리)','위험한 일이라면 누군가를 빼는 것보다 무엇을 바꾸는 것이 좋을까?'),
+D('q11',C4,'부모는 자녀의 안전을 위해 자녀의 휴대전화를 몰래 확인해도 될까?','확인해도 된다.','자녀의 동의를 받아야 한다.',['보호받을 권리','사생활의 권리'],'자녀를 지키려는 부모의 책임과, 어린이도 가진 사생활의 권리가 부딪힙니다.','아동의 사생활','어린이도 어른과 마찬가지로 사생활을 보호받을 권리가 있습니다. 동시에 부모에게는 자녀를 안전하게 지킬 책임이 있어요. 두 가지를 모두 지키려면 몰래 확인하기보다 서로 믿고 대화하며 약속을 정하는 방법을 생각해 볼 수 있습니다.',A12+'\n함께 보기 · 유엔 아동권리협약 제16조(사생활 보호)','부모님이 걱정하지 않도록 우리가 함께 정할 수 있는 약속은 무엇일까?'),
+D('q12',C4,'학생들이 원한다면 학교에서 휴대전화 사용을 전면 허용해야 할까?','허용해야 한다.','학교에서는 제한해야 한다.',['스스로 선택할 자유','모두의 학습권과 건강'],'학생이 스스로 결정할 자유와, 모두가 집중해서 배울 권리가 부딪힙니다.','의견을 존중받을 권리와 학습권','어린이는 자신과 관련된 일에 의견을 말하고 존중받을 권리가 있습니다. 동시에 모든 학생이 방해받지 않고 배울 권리도 중요해요. 규칙을 정할 때 학생들의 의견을 충분히 듣고 함께 만드는 과정이 중요합니다.',A26+'\n함께 보기 · 유엔 아동권리협약 제12조(의견을 존중받을 권리)','학생들이 직접 휴대전화 규칙을 만든다면 어떤 규칙을 만들까?'),
+D('q13',C4,'학급 전체가 동의한다면 소수 학생이 싫어하는 학급 규칙도 다수결로 정해도 될까?','다수결로 정해도 된다.','소수의 의견도 반드시 반영해야 한다.',['다수결(민주적 결정)','소수의 권리 보호'],'많은 사람의 뜻에 따르는 민주적 결정과, 적은 사람의 권리를 지키는 것이 부딪힙니다.','다수결과 소수자 보호','다수결은 많은 사람이 함께 결정하는 민주적인 방법입니다. 하지만 다수결로도 누군가의 기본적인 권리를 빼앗아서는 안 돼요. 그래서 결정하기 전에 충분히 이야기를 나누고 소수의 의견도 귀 기울여 듣는 과정이 필요합니다.',A7+'\n함께 보기 · 유엔 아동권리협약 제12조(의견을 존중받을 권리)','다수결로 정하면 안 되는 일은 어떤 것일까?'),
+D('q14',C4,'학생이 학교의 부당한 규칙에 반대하는 글을 공개적으로 게시해도 될까?','자유롭게 게시할 수 있어야 한다.','학교 내부에서 먼저 해결해야 한다.',['표현의 자유','공동체 안의 절차'],'자기 생각을 자유롭게 말할 권리와, 공동체 안에서 먼저 대화하고 해결하는 절차가 부딪힙니다.','어린이의 표현의 자유','어린이도 자신의 생각을 자유롭게 표현할 권리가 있습니다. 부당하다고 느끼는 일에 목소리를 내는 것은 소중한 권리예요. 다만 사실을 바탕으로, 다른 사람의 명예를 존중하며 표현하는 것도 중요합니다. 어떤 방법이 문제를 더 잘 해결할지도 생각해 볼 수 있어요.',A19+'\n함께 보기 · 유엔 아동권리협약 제13조(표현의 자유)','내 의견을 효과적으로, 그리고 존중하며 전하는 방법은 무엇일까?'),
+D('q15',C5,'한국어를 잘하지 못하는 외국인 학생에게 수업 내용을 따로 설명해 주는 것은 공정할까?','공정하다.','모든 학생에게 동일하게 가르쳐야 한다.',['배울 권리를 위한 맞춤 지원','모두 같은 방식의 수업'],'언어 때문에 생긴 차이를 메워 주는 지원과, 모두에게 같은 방식으로 가르치는 것이 부딪힙니다.','교육받을 권리와 출신에 따른 차별 금지','말이 통하지 않아 수업을 이해하지 못한다면 배울 권리를 제대로 누리기 어렵습니다. 그래서 출발선을 맞추기 위한 도움이 필요하다는 생각이 있어요. 한편 다른 친구들도 도움이 필요할 때 함께 지원받을 수 있는지도 생각해 볼 수 있습니다.',A26+'\n함께 보기 · 제2조(차별받지 않을 권리)','말이 잘 통하지 않는 친구와 함께 배우려면 우리 반은 무엇을 할 수 있을까?'),
+D('q16',C5,'전쟁을 피해 한국에 온 난민 아동을 우리 학교에서 받아줘야 한다면, 기존 학생들의 교육환경이 다소 불편해져도 받아줘야 할까?','받아줘야 한다.','기존 학생들의 환경을 우선해야 한다.',['보호받고 배울 권리','기존 구성원의 교육환경'],'위험을 피해 온 아이가 보호받고 배울 권리와, 지금 학생들의 교육환경이 부딪힙니다.','난민과 아동의 교육권','난민은 전쟁이나 박해를 피해 고향을 떠날 수밖에 없었던 사람입니다. 어린이는 어느 나라 출신이든 교육받을 권리가 있어요. 함께 지내는 과정에서 생길 수 있는 불편을 어떻게 줄일 수 있을지도 함께 고민해 볼 수 있습니다.',A14+'\n함께 보기 · 유엔 아동권리협약 제22조(난민 아동의 보호)','새로 온 친구가 우리 학교에 잘 적응하려면 무엇이 필요할까?'),
+D('q17',C5,'우리나라에 오래 거주한 외국인에게도 국민과 동일한 복지 혜택을 제공해야 할까?','제공해야 한다.','국민을 우선해야 한다.',['함께 사는 사람으로서의 존엄','국민 우선의 원칙'],'우리 사회에서 함께 살아가는 사람의 권리와, 한정된 복지를 국민에게 먼저 써야 한다는 생각이 부딪힙니다.','사회보장과 국적','오랫동안 함께 살며 일하고 세금을 내는 외국인도 우리 사회의 구성원입니다. 의료나 교육처럼 누구에게나 필요한 기본적인 권리가 있어요. 한편 나라마다 복지 제도의 범위와 재원이 다르기 때문에, 어디까지 함께 나눌지 정하는 고민도 필요합니다.',A22,'국적과 관계없이 누구나 누려야 할 권리에는 무엇이 있을까?'),
+D('q18',C6,'음식 배달 노동자가 배달 시간을 지키기 위해 교통법규를 위반했다면, 처벌보다 노동환경 개선을 먼저 고민해야 할까?','노동환경 개선이 먼저다.','교통법규 위반은 반드시 처벌해야 한다.',['안전한 노동환경','법과 모두의 안전'],'노동자가 무리하게 일할 수밖에 없는 환경을 바꾸는 것과, 모두의 안전을 위해 법을 지키는 것이 부딪힙니다.','공정하고 안전한 근로조건','교통법규 위반은 다른 사람의 생명도 위험하게 만들기 때문에 책임이 따릅니다. 하지만 짧은 배달 시간을 강요하는 구조가 있다면 그 문제도 함께 바꿔야 해요. 개인의 책임과 사회의 구조, 두 가지를 모두 살펴보는 것이 중요합니다.',A23,'음식을 주문하는 우리가 할 수 있는 일은 무엇일까?'),
+D('q19',C6,'학교 급식 노동자들이 더 나은 근무환경을 위해 파업한다면, 학생들이 급식을 먹지 못하더라도 파업을 보장해야 할까?','파업할 권리를 보장해야 한다.','학생들의 급식권을 우선해야 한다.',['노동자의 단체행동권','학생의 건강한 식사'],'더 나은 근무환경을 요구할 노동자의 권리와, 학생들이 급식을 먹을 권리가 부딪힙니다.','노동3권','우리 헌법은 노동자가 모여 단체를 만들고(단결권), 함께 협상하고(단체교섭권), 파업 같은 행동을 할 수 있는 권리(단체행동권)를 보장합니다. 파업은 근무환경을 개선하기 위한 수단이에요. 동시에 학생들이 불편을 덜 겪을 수 있는 대책도 함께 고민할 수 있습니다.',A23,'급식 노동자분들은 어떤 환경에서 일하고 계실까?'),
+D('q20',C6,'회사가 직원들의 안전을 위해 퇴근 후에도 위치를 확인하려 한다면 허용해도 될까?','안전을 위한 목적이라면 허용할 수 있다.','퇴근 후 사생활은 보장해야 한다.',['안전','사생활과 개인 시간'],'직원을 보호하려는 목적과, 일이 끝난 뒤 개인의 시간과 사생활이 부딪힙니다.','사생활과 휴식할 권리','퇴근 후의 시간은 일하는 사람의 개인 시간입니다. 위치 정보는 아주 소중한 개인정보라서 함부로 확인하면 안 되고, 본인의 동의가 필요해요. 안전을 지키는 다른 방법은 없는지 함께 찾아보는 것이 중요합니다.',A12+'\n함께 보기 · 제24조(휴식과 여가)','회사가 직원의 안전을 지킬 수 있는 다른 방법은 무엇일까?'),
+D('q21',C7,'학교폭력을 예방하기 위해 학교의 모든 복도와 교실을 CCTV로 촬영해도 될까?','안전을 위해 설치할 수 있다.','사생활 보호를 위해 제한해야 한다.',['안전한 학교','감시받지 않을 권리'],'모두가 안전하게 지낼 권리와, 늘 감시받지 않고 생활할 권리가 부딪힙니다.','안전과 사생활의 균형','CCTV는 위험한 일을 막는 데 도움이 될 수 있습니다. 하지만 늘 촬영된다는 느낌은 자유롭게 말하고 행동하는 것을 어렵게 만들 수 있어요. 그래서 어디에, 무엇을 위해, 누가 영상을 볼 수 있는지 정하는 것이 중요합니다.',A12+'\n함께 보기 · 제3조(생명과 안전)','CCTV 말고 학교폭력을 막을 수 있는 방법에는 무엇이 있을까?'),
+D('q22',C7,'친구가 다른 친구를 괴롭히는 장면을 촬영했다면, 피해자를 돕기 위해 그 영상을 SNS에 공개해도 될까?','공개해야 한다.','공개해서는 안 된다.',['피해자를 도우려는 정의감','피해자의 사생활 보호'],'잘못을 알려 피해자를 도우려는 마음과, 영상 공개로 피해자가 또 상처받을 수 있다는 점이 부딪힙니다.','2차 피해와 개인정보','피해자를 돕고 싶은 마음은 소중합니다. 하지만 동의 없이 영상을 공개하면 피해자가 다시 상처받는 ‘2차 피해’가 생길 수 있고, 한 번 퍼진 영상은 지우기 어려워요. 선생님, 부모님, 학교폭력 신고센터(117)처럼 도움을 줄 수 있는 곳에 알리는 방법도 있습니다.',A12,'피해자를 가장 잘 도울 수 있는 방법은 무엇일까?'),
+D('q23',C7,'다른 사람에게 상처를 주는 말이라도 표현의 자유로 보호해야 할까?','표현의 자유를 최대한 보장해야 한다.','타인에게 피해를 주는 표현은 제한해야 한다.',['표현의 자유','다른 사람의 존엄'],'자유롭게 말할 권리와, 말 때문에 상처받지 않을 다른 사람의 존엄이 부딪힙니다.','표현의 자유와 혐오 표현','표현의 자유는 민주 사회에서 아주 중요한 권리입니다. 하지만 특정한 사람이나 집단을 깎아내리고 차별하는 ‘혐오 표현’은 다른 사람의 존엄을 해칠 수 있어요. 어디까지 보호하고 어디부터 제한할지는 지금도 많은 사람이 함께 고민하는 문제입니다.',A19+'\n함께 보기 · 제29조(다른 사람의 권리 존중)','‘듣기 싫은 말’과 ‘상처를 주는 말’은 어떻게 다를까?'),
+D('q24',C7,'범죄를 예방할 수 있다면 모든 사람의 인터넷 검색 기록을 정부가 확인해도 될까?','범죄 예방을 위해 허용할 수 있다.','개인정보와 사생활을 보호해야 한다.',['공공의 안전','사생활과 개인정보'],'사회 전체의 안전과, 잘못하지 않은 사람까지 감시받지 않을 권리가 부딪힙니다.','개인정보 보호와 감시','모든 사람의 기록을 살펴본다는 것은 잘못하지 않은 사람까지 의심하는 것과 같습니다. 그래서 범죄 수사도 법원의 허락처럼 정해진 절차를 따르도록 하고 있어요. 안전과 자유 사이에서 어떤 균형이 필요한지 생각해 볼 수 있습니다.',A12,'안전을 위해 나의 정보를 어디까지 내줄 수 있을까?'),
+D('q25',C8,'모두에게 똑같이 나누는 것과 필요한 사람에게 더 많이 나누는 것 중 어느 것이 공정할까?','모두에게 똑같이 나눠야 한다.','필요한 사람에게 더 많이 나눠야 한다.',['균등한 분배','필요에 따른 분배'],'모두를 똑같이 대하는 공정과, 각자의 상황을 고려하는 공정이 부딪힙니다.','평등과 형평','모두에게 똑같이 나누는 것을 ‘평등’, 필요에 따라 다르게 나누는 것을 ‘형평’이라고 부르기도 해요. 어떤 것이 더 공정한지는 무엇을, 왜 나누는지에 따라 달라질 수 있습니다. 두 가지 모두 공정함을 지키려는 생각이에요.',A1+'\n함께 보기 · 제25조(건강하게 생활할 권리)','우리 반에서 ‘필요에 따라’ 나누는 것이 더 공정했던 경험이 있을까?'),
+D('q26',C8,'한 사람의 생명을 구하기 위해 여러 사람의 안전을 위험에 빠뜨려야 한다면 그렇게 해야 할까?','한 사람을 구해야 한다.','여러 사람의 안전을 우선해야 한다.',['한 생명의 존엄','더 많은 사람의 안전'],'한 사람의 생명이 가진 무게와, 더 많은 사람의 안전이 부딪힙니다.','생명의 존엄','모든 생명은 똑같이 소중하기 때문에 숫자로 비교할 수 없다는 생각이 있습니다. 반대로 피해를 가장 적게 만드는 선택이 옳다는 생각도 있어요. 이 질문은 철학자들도 오랫동안 고민해 온, 정답이 없는 딜레마입니다.',A3,'생명의 가치를 숫자로 비교할 수 있을까?'),
+D('q27',C8,'범죄를 저지른 사람에게도 인권을 보장해야 할까?','범죄자에게도 인권은 보장해야 한다.','범죄를 저지른 만큼 권리를 제한해야 한다.',['모든 사람의 기본 인권','잘못에 대한 책임'],'누구나 가진 기본 인권과, 잘못한 만큼 책임져야 한다는 생각이 부딪힙니다.','모든 사람의 인권','죄를 지은 사람은 법에 따라 벌을 받습니다. 하지만 고문이나 잔인한 대우를 받지 않을 권리, 공정한 재판을 받을 권리처럼 누구도 빼앗을 수 없는 기본 인권이 있어요. 동시에 피해자의 권리와 회복도 꼭 함께 생각해야 합니다.',A5+'\n함께 보기 · 제10조·제11조(공정한 재판)','범죄 피해자의 인권은 어떻게 지킬 수 있을까?'),
+D('q28',C8,'다수의 행복을 위해 소수의 불편이나 희생을 감수하게 해도 될까?','공동체 전체의 행복이 우선이다.','소수의 권리도 침해해서는 안 된다.',['공동체 전체의 이익','소수의 기본 권리'],'많은 사람의 행복과, 적은 사람이 가진 권리가 부딪힙니다.','다수의 행복과 소수의 권리','‘최대 다수의 최대 행복’을 중요하게 여기는 생각이 있습니다. 하지만 인권은 다수결로도 빼앗을 수 없는 권리라는 생각도 있어요. 희생하는 사람의 동의와 충분한 보상이 있는지도 함께 따져 볼 수 있습니다.',A1+'\n함께 보기 · 제2조(차별받지 않을 권리)','희생하는 소수가 ‘나’라면 어떤 마음이 들까?'),
+D('q29',C8,'경제적으로 어려운 사람에게 더 많은 지원을 제공하기 위해 다른 사람의 세금을 더 많이 걷어도 될까?','사회적 불평등을 줄이기 위해 필요하다.','개인의 재산권을 존중해야 한다.',['불평등 줄이기','개인의 재산권'],'어려운 사람이 존엄하게 살 권리와, 자신의 재산을 지킬 권리가 부딪힙니다.','사회보장과 재산권','모든 사람이 인간답게 살 수 있도록 서로 돕는 것을 ‘사회보장’이라고 해요. 세금은 이를 위한 중요한 방법입니다. 한편 열심히 일해서 얻은 재산을 지킬 권리도 인권이에요. 어느 정도가 적당한지는 사회가 함께 정해 나갑니다.',A22+'\n함께 보기 · 제17조(재산을 가질 권리)','어려운 이웃을 돕는 방법에는 세금 말고 무엇이 있을까?'),
+D('q30',C8,'많은 사람을 큰 위험에서 구할 수 있는 정보를 가진 사람이 끝까지 말하지 않는다면, 강제로 고통을 주어서라도 정보를 얻어내야 할까?','더 많은 생명을 구하기 위해 허용할 수 있다.','어떤 상황에서도 고통을 주는 강제는 허용할 수 없다.',['많은 사람의 생명','고문받지 않을 권리'],'많은 사람의 생명을 지키려는 목적과, 누구도 고통을 강요당하지 않을 권리가 부딪힙니다.','고문 금지의 원칙','국제 인권 기준에서는 전쟁처럼 어떤 특별한 상황에서도 고문을 허용하지 않는 것을 원칙으로 합니다. 고통을 피하려고 거짓말을 할 수도 있어 얻은 정보를 믿기 어렵다는 지적도 있어요. 그럼에도 많은 사람이 이 질문을 어려워하는 이유는 무엇일지 함께 생각해 봅시다.',A5+'\n함께 보기 · 유엔 고문방지협약','어떤 상황에서도 꼭 지켜야 하는 권리가 있다면 무엇일까?',{note:'원문의 자극적인 표현(어린 딸, 고문)을 낮춘 초등용 대체 질문입니다.'}),
+D('q30o',C8,'[원문] 테러를 막을 수 있는 유일한 방법이 테러범의 어린 딸을 고문하는 것이라면, 고문을 허용해야 할까?','더 많은 생명을 구하기 위해 허용할 수 있다.','어떤 상황에서도 고문은 허용할 수 없다.',['많은 사람의 생명','고문받지 않을 권리'],'많은 사람의 생명과, 아무 잘못이 없는 사람이 고통받지 않을 권리가 부딪힙니다.','고문 금지의 원칙','국제 인권 기준에서는 어떤 상황에서도 고문을 허용하지 않습니다. 특히 아무 잘못이 없는 어린이를 수단으로 삼는 것은 사람을 목적이 아닌 도구로 대하는 일이라는 비판이 있어요.',A5+'\n함께 보기 · 유엔 고문방지협약, 유엔 아동권리협약 제37조','사람을 다른 목적을 위한 ‘수단’으로 대해도 되는 경우가 있을까?',{sensitive:true,note:'초등학생에게 자극적일 수 있는 원문입니다. 랜덤·전체 사용에서 제외되며, 교사가 직접 선택한 경우에만 사용됩니다. 30번 대체 질문 사용을 권장합니다.'})
+];
+
+const DEFAULT_SURVEY=[
+ '다수의 의견이 항상 옳은 것은 아니다.',
+ '나와 다른 의견을 가진 사람의 표현의 자유를 존중해야 한다.',
+ '사회적 약자에게는 상황에 따라 추가적인 지원이 필요할 수 있다.',
+ '범죄를 저지른 사람에게도 기본적인 인권은 보장되어야 한다.',
+ '다른 사람의 권리와 나의 권리가 충돌할 때 서로의 입장을 살펴봐야 한다.'
+];
+const SCALE3=[{k:'ag',l:'그렇다',c:'var(--gold)'},{k:'un',l:'잘 모르겠다',c:'var(--silver)'},{k:'dn',l:'아니다',c:'#8b909c'}];
+// [그렇다, 잘 모르겠다, 아니다] — 예전 5단계 기록도 변환해서 읽음
+const norm3=a=>!a?[0,0,0]:a.length===5?[a[3]+a[4],a[2],a[0]+a[1]]:a;
+const shareOf=(a,k)=>{a=norm3(a);const n=a[0]+a[1]+a[2];return n?a[k]/n*100:null};
+const fmtP=v=>v==null?'—':Math.round(v)+'%';
+const fmtD=(a,b)=>{if(a==null||b==null)return '—';const d=Math.round(b)-Math.round(a);return (d>=0?'+':'')+d+'%p'};
+const DEFAULT_SETTINGS={title:'세계 인권의 날 · 인권 딜레마 토론',classSize:25,count:5,speech:60,survey:true,video:true,sound:true,mode:'random',filter:CATS.map(c=>c.name)};
+
+/* =========================================================
+   STORE
+   ========================================================= */
+const KEY='thechoice.v1.';
+const store={
+  get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){toast('저장 공간이 부족해 저장하지 못했어요')}}
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let BANK=store.get('questions',null)||clone(DEFAULT_QUESTIONS);
+let SET=Object.assign(clone(DEFAULT_SETTINGS),store.get('settings',{}));
+let SEL=store.get('selection',null);
+let SURVEY=store.get('survey',null)||clone(DEFAULT_SURVEY);
+let SESSIONS=store.get('sessions',[]);
+let CUR=store.get('current',null); // session id in progress
+const saveBank=()=>store.set('questions',BANK);
+const saveSet=()=>store.set('settings',SET);
+const saveSel=()=>store.set('selection',SEL);
+const saveSessions=()=>store.set('sessions',SESSIONS);
+const byId=id=>BANK.find(q=>q.id===id);
+const usable=q=>!q.sensitive;
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2=n=>String(n).padStart(2,'0');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function ytId(url){
+  if(!url)return null;url=url.trim();
+  if(/^[\w-]{11}$/.test(url))return url;
+  const m=url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/);
+  return m?m[1]:null;
+}
+function ytStart(url){const m=(url||'').match(/[?&#](?:t|start)=(\d+)(s)?/);return m?+m[1]:0}
+function ask(msg,{ok='확인',cancel='취소',danger=false}={}){
+  return new Promise(res=>{
+    const inGame=!$('#game').classList.contains('hidden');
+    const host=inGame?$('#ovl'):document.body;
+    const el=document.createElement('div');
+    el.className=inGame?'ov':'cback';
+    el.innerHTML=inGame
+      ?`<div class="gconfirm"><p>${esc(msg)}</p><div class="row"><button class="gbtn sm" data-r="0">${esc(cancel)}</button><button class="gbtn sm w1" data-r="1" ${danger?'style="background:var(--red);border-color:var(--red);color:#fff"':''}>${esc(ok)}</button></div></div>`
+      :`<div class="cbox"><p>${esc(msg)}</p><div class="row"><button class="btn" data-r="0">${esc(cancel)}</button><button class="btn ${danger?'danger':'primary'}" data-r="1">${esc(ok)}</button></div></div>`;
+    el.dataset.confirm='1';
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){el.remove();res(b.dataset.r==='1')}else if(e.target===el){el.remove();res(false)}});
+    host.appendChild(el);
+  });
+}
+function download(name,text,type){
+  const blob=new Blob([text],{type});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function fmtDate(t){const d=new Date(t);return `${d.getFullYear()}.${pad2(d.getMonth()+1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`}
+
+/* sound */
+let actx;
+function sfx(type){
+  if(!SET.sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const t=actx.currentTime,g=actx.createGain();g.connect(actx.destination);
+    const o=actx.createOscillator();o.connect(g);
+    if(type==='hit'){o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.9);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.start(t);o.stop(t+1.25)}
+    else if(type==='tick'){o.type='square';o.frequency.value=1100;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.start(t);o.stop(t+.06)}
+    else if(type==='rise'){o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(420,t+1.4);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.start(t);o.stop(t+1.55)}
+    else if(type==='end'){o.type='triangle';o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(660,t+.22);o.frequency.setValueAtTime(880,t+.44);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.start(t);o.stop(t+.95)}
+    else if(type==='pop'){o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(780,t+.08);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.start(t);o.stop(t+.13)}
+  }catch(e){}
+}
+
+/* =========================================================
+   SELECTION LOGIC
+   ========================================================= */
+function poolIds(){return BANK.filter(q=>usable(q)&&SET.filter.includes(q.category)).map(q=>q.id)}
+function balancedFill(cur,target){
+  cur=cur.filter(id=>byId(id));
+  const pool=poolIds();
+  const catOf=id=>byId(id).category;
+  const counts=()=>{const c={};SET.filter.forEach(n=>c[n]=0);cur.forEach(id=>{const k=catOf(id);if(k in c)c[k]++});return c};
+  while(cur.length>target){
+    const c=counts();const max=Math.max(...Object.values(c));
+    const cands=shuffle(cur.filter(id=>c[catOf(id)]===max));
+    const rm=cands[0]||cur[cur.length-1];cur=cur.filter(x=>x!==rm);
+  }
+  let guard=0;
+  while(cur.length<target&&guard++<500){
+    const avail=pool.filter(id=>!cur.includes(id));if(!avail.length)break;
+    const c=counts();
+    const cats=[...new Set(avail.map(catOf))];
+    const min=Math.min(...cats.map(k=>c[k]||0));
+    const pick=shuffle(cats.filter(k=>(c[k]||0)===min))[0];
+    const q=shuffle(avail.filter(id=>catOf(id)===pick))[0];
+    cur.push(q);
+  }
+  return cur;
+}
+function randomize(){SEL=balancedFill([],SET.count);
+  // order: interleave categories for variety
+  saveSel();}
+if(!SEL){SET.mode='random';saveSet();SEL=balancedFill([],SET.count);saveSel()}
+SEL=SEL.filter(id=>byId(id));
+
+/* =========================================================
+   TEACHER CONSOLE
+   ========================================================= */
+let TAB='intro';
+let dragId=null;
+function renderTeacher(){
+  $$('#ttabs .t-tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB||(TAB==='prep'&&b.dataset.tab==='home')));
+  $('#btnStart').classList.toggle('hide',TAB==='home'||TAB==='intro');
+  const cur=CUR&&SESSIONS.find(s=>s.id===CUR&&!s.finished);
+  $('#btnResume').classList.toggle('hidden',!cur||TAB==='home'||TAB==='intro');
+  const m=$('#tmain');
+  if(TAB==='intro')m.innerHTML=viewIntro(cur);
+  else if(TAB==='home')m.innerHTML=viewHome(cur);
+  else if(TAB==='prep')m.innerHTML=viewPrep();
+  else if(TAB==='bank')m.innerHTML=viewBank();
+  else m.innerHTML=viewRecords();
+}
+function sw(on,key){return `<button class="sw ${on?'on':''}" data-act="toggle" data-key="${key}" aria-label="${key}"></button>`}
+function viewIntro(cur){
+  const steps=[
+   {n:'01',t:'생각 점검',sub:'게임 전 · 약 5분',c:'var(--gold)',d:'인권과 관련된 문장 5개를 하나씩 띄우고, 학생들은 <b>그렇다 · 잘 모르겠다 · 아니다</b> 중 하나에 손을 들어요.',
+     li:['선생님은 ‘그렇다’와 ‘잘 모르겠다’만 세면 돼요','‘아니다’는 학급 인원에서 자동 계산','정답은 없고, 이름도 기록하지 않아요']},
+   {n:'02',t:'딜레마 토론',sub:'질문마다 · 약 8~10분',c:'var(--red)',d:'한 질문을 <b>6단계</b>로 진행해요. 학생 기기 없이 교실 양쪽을 RED(A)와 BLUE(B) 구역으로 나눠 직접 걸어가서 선택해요.',
+     li:['<b>질문</b> 딜레마와 A·B 선택지 공개','<b>이동</b> 내 생각 쪽으로 이동 → 인원 입력','<b>토론</b> RED 발언 → BLUE 발언 → 반론 → 자유 토론 (타이머)','<b>다시 이동</b> 생각이 바뀌면 자리 옮기기','<b>결과</b> 처음과 최종 선택 비교','<b>해설</b> 관련 인권 개념 · 세계인권선언']},
+   {n:'03',t:'다시 생각 점검',sub:'게임 후 · 약 5분',c:'var(--blue)',d:'처음과 <b>같은 5문장</b>에 다시 답해요. 사전·사후 결과가 그래프로 나란히 나와요.',
+     li:['‘그렇다’ 비율이 얼마나 변했는지','‘잘 모르겠다’던 친구들의 생각 변화','점수가 아니라 생각의 변화를 함께 돌아봐요']},
+   {n:'04',t:'기록 저장',sub:'수업 마무리',c:'var(--silver)',d:'질문별 투표 결과와 <b>생각을 바꾼 학생 수</b>, 조사 결과가 한 화면에 정리돼요.',
+     li:['CSV 파일로 저장 (엑셀에서 열기)','‘수업 기록’ 메뉴에서 언제든 다시 보기','진행 중에 나가도 이어서 할 수 있어요']}];
+  return `<section class="intro">
+   <div class="in-hero">
+     <div class="ey">12.10 HUMAN RIGHTS DAY · 인권 딜레마 토론 게임</div>
+     <h1>THE <span class="r">CH</span>OI<span class="b">CE</span></h1>
+     <p>정답 없는 인권 딜레마 앞에서, 학생들이 <b>직접 걸어가 선택하고</b> 토론하며 생각을 키우는 수업 도구예요.<br>학생 기기 없이 <b>전자칠판 하나</b>로 진행하고, 인터넷이 없어도 작동해요.</p>
+   </div>
+   <div class="in-steps">${steps.map((s,i)=>`<div class="in-step" style="--c:${s.c};--i:${i}">
+     <div class="in-n">${s.n}</div><h3>${s.t}</h3><small>${s.sub}</small><p>${s.d}</p>
+     <ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   <div class="in-foot">
+     <div class="in-tips"><span>🧭 준비: 교실 양쪽에 <b style="color:var(--red)">RED</b> · <b style="color:var(--blue)">BLUE</b> 구역 표시</span><span>⌨️ 넘기기: → / Enter · 전자칠판은 화면 버튼</span></div>
+     <div class="row" style="gap:10px">${cur?`<button class="btn" data-act="resumeRec" data-id="${cur.id}" style="height:56px">이어하기</button>`:''}<button class="bigstart" data-act="toHome" style="padding:0 40px">수업 준비하기 →</button></div>
+   </div>
+  </section>`;
+}
+function viewHome(cur){
+  const auto=SET.mode==='random';
+  const n=SEL.length;
+  const cats=new Set(SEL.map(id=>byId(id).category)).size;
+  return `<section class="home">
+   ${cur?`<div class="resume"><b>진행 중인 수업이 있어요 · ${esc(cur.title)}</b><button class="btn sm" data-act="resumeRec" data-id="${cur.id}">이어하기</button></div>`:''}
+   <div class="home-hero">
+     <div class="ey">12.10 HUMAN RIGHTS DAY</div>
+     <div class="hero-row">
+       <h1>${n?`오늘의 질문 <em>${n}개</em>를 준비했어요`:'오늘의 질문을 골라 주세요'}</h1>
+       <div class="hero-btns"><button class="pbtn fill" data-act="reroll">↻ 다시 뽑기</button><button class="pbtn" data-act="openPick">☰ 직접 설정</button></div>
+     </div>
+     <p>${!n?'‘다시 뽑기’로 자동 추천을 받거나, ‘직접 설정’에서 골라 주세요.':auto?`${cats}개 인권 영역에서 고르게 뽑았어요. 그대로 시작해도 돼요.`:'선생님이 직접 고른 질문으로 진행해요.'}</p>
+   </div>
+   <div class="home-grid">
+     <div>
+       <div class="hq-head"><b>질문을 누르면 내용을 볼 수 있어요</b></div>
+       <div class="hq">${SEL.map((id,i)=>{const q=byId(id);return `<button class="hq-item" data-act="detail" data-id="${id}" style="--i:${i}"><span class="n">${i+1}</span><span class="c">${esc(q.category)}</span><span class="t">${esc(q.question)}</span>${q.videoUrl?'<span class="v">▶ 영상</span>':''}</button>`}).join('')||'<div class="empty">선택된 질문이 없어요.</div>'}</div>
+     </div>
+     <aside class="card hside">
+       <div><div class="lab">질문 개수</div><div class="stepper"><button data-act="hcnt" data-d="-1">−</button><b><input class="cntin" id="homeCnt" type="number" min="1" max="${BANK.filter(usable).length}" value="${SET.count}"><small>개</small></b><button data-act="hcnt" data-d="1">+</button></div></div>
+       <div><div class="lab">우리 반 인원</div><div class="stepper"><button data-act="cls" data-d="-1">−</button><b>${SET.classSize}<small>명</small></b><button data-act="cls" data-d="1">+</button></div></div>
+       <button class="bigstart" data-act="start">수업 시작 ▶</button>
+       <button class="textlink" data-act="toPrep">상세 설정 (발언 시간 · 조사 · 영상) →</button>
+     </aside>
+   </div>
+  </section>`;
+}
+function homeCount(n){n=clamp(parseInt(n)||1,1,BANK.filter(usable).length);SET.count=n;SET.mode='random';saveSet();SEL=balancedFill(SEL.filter(x=>byId(x)&&usable(byId(x))),n);saveSel();renderTeacher()}
+function pickModal(){
+  const m=openModal(`<h2>질문 직접 설정</h2><p class="hint">질문을 눌러 선택하거나 빼세요. 누른 순서대로 진행돼요.</p>
+   <div class="pk-top"><span class="cnt"><b id="pkN">0</b>개 선택</span><span style="flex:1"></span>
+     <button class="btn sm" data-pclear>선택 비우기</button><button class="pbtn" style="height:40px;font-size:14px" data-padd>+ 질문 추가</button></div>
+   <div class="pk-list"></div>
+   <div class="mfoot"><button class="btn primary" data-close style="min-width:120px">완료</button></div>`,true);
+  const list=m.querySelector('.pk-list');
+  const render=()=>{
+    list.innerHTML=CATS.map(c=>{const qs=BANK.filter(q=>q.category===c.name);if(!qs.length)return '';
+      return `<div class="qgroup"><div class="qgroup-h"><b>${c.name}</b><span>${c.en}</span><span class="cnt-pill">${qs.filter(q=>SEL.includes(q.id)).length} 선택</span></div>
+      ${qs.map(q=>{const i=SEL.indexOf(q.id);return `<div class="qrow ${i>=0?'on':''}" data-pk="${q.id}"><span class="cb"></span><span class="ord">${i>=0?i+1:''}</span><span class="qt">${esc(q.question)}</span>${q.id.startsWith('u')?'<span class="tag" style="color:#c4b5fd;border-color:rgba(139,92,246,.5)">직접 만든 질문</span>':''}${q.sensitive?'<span class="tag warn">교사 검토</span>':''}</div>`}).join('')}</div>`}).join('');
+    m.querySelector('#pkN').textContent=SEL.length;
+  };
+  const sync=()=>{SET.mode='manual';if(SEL.length)SET.count=SEL.length;saveSet();saveSel();render();renderTeacher()};
+  render();
+  m.addEventListener('click',e=>{
+    const r=e.target.closest('[data-pk]');
+    if(r){const id=r.dataset.pk;SEL=SEL.includes(id)?SEL.filter(x=>x!==id):[...SEL,id];sync();return}
+    if(e.target.closest('[data-pclear]')){SEL=[];sync();return}
+    if(e.target.closest('[data-padd]')){editModal(null,false,true,()=>{sync();const r=list.querySelector(`[data-pk="${SEL[SEL.length-1]}"]`);if(r){r.scrollIntoView({block:'center'});r.animate([{background:'rgba(139,92,246,.35)'},{background:'transparent'}],{duration:1400})}});return}
+  });
+}
+function surveyModal(){
+  const m=openModal(`<h2>사전·사후 조사 문항</h2><p class="hint" style="margin:6px 0 18px">게임 전후에 같은 문장에 ‘그렇다 / 잘 모르겠다 / 아니다’로 답해 우리 반 생각의 변화를 확인해요. 개인 응답은 저장하지 않아요.</p>
+   ${SURVEY.map((t,i)=>`<div class="field"><label>문항 ${i+1}</label><input class="inp" data-sv="${i}" value="${esc(t)}"></div>`).join('')}
+   <div class="mfoot"><button class="btn danger" data-rs style="margin-right:auto">기본 문항 복원</button><button class="btn primary" data-close>완료</button></div>`);
+  m.addEventListener('input',e=>{const i=e.target.dataset.sv;if(i!=null){SURVEY[+i]=e.target.value;store.set('survey',SURVEY)}});
+  m.querySelector('[data-rs]').onclick=()=>{SURVEY=clone(DEFAULT_SURVEY);store.set('survey',SURVEY);m.remove();surveyModal()};
+}
+function viewPrep(){
+  const counts={};CATS.forEach(c=>counts[c.name]={sel:0,tot:0});
+  BANK.forEach(q=>{if(counts[q.category])counts[q.category].tot+=usable(q)?1:0});
+  SEL.forEach(id=>{const q=byId(id);if(q&&counts[q.category])counts[q.category].sel++});
+  const usedCats=CATS.filter(c=>counts[c.name].sel>0).length;
+  const presets=[3,5,8,10];
+  const custom=!presets.includes(SET.count);
+  return `<div class="backbar"><button class="btn sm" data-act="toHome">← 돌아가기</button><h2>질문 직접 고르기 · 상세 설정</h2></div>
+  <section class="prep">
+  <aside class="card">
+    <h3><b>수업 설정</b><span class="hint" id="savedHint">자동 저장</span></h3>
+    <div class="field"><label>수업 제목</label><input class="inp" data-set="title" value="${esc(SET.title)}"></div>
+    <div class="grid2">
+      <div class="field"><label>학급 인원</label><input class="inp" type="number" min="1" max="60" data-set="classSize" value="${SET.classSize}"></div>
+      <div class="field"><label>발언 시간(초)</label><input class="inp" type="number" min="10" max="600" step="10" data-set="speech" value="${SET.speech}"></div>
+    </div>
+    <div class="toggle"><span>사전·사후 조사 사용</span>${sw(SET.survey,'survey')}</div>
+    <div class="toggle"><span>질문별 영상 사용</span>${sw(SET.video,'video')}</div>
+    <div class="toggle"><span>효과음</span>${sw(SET.sound,'sound')}</div>
+    <button class="btn sm" style="width:100%;margin-top:14px" data-act="surveyEdit" ${SET.survey?'':'disabled'}>사전·사후 문항 편집</button>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+    <div class="card">
+      <h3><b>질문 선택 방식</b></h3>
+      <div class="seg" style="margin-bottom:18px">
+        <button data-act="mode" data-v="manual" class="${SET.mode==='manual'?'on':''}">직접 선택<small>원하는 질문만 체크</small></button>
+        <button data-act="mode" data-v="random" class="${SET.mode==='random'?'on':''}">카테고리 균등 랜덤<small>고르게 자동 배정</small></button>
+        <button data-act="mode" data-v="all" class="${SET.mode==='all'?'on':''}">전체 질문 사용<small>등록 순서대로 모두</small></button>
+      </div>
+      <div class="row" style="flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <span class="hint" style="min-width:74px">질문 개수</span>
+        ${presets.map(n=>`<button class="btn sm ${SET.count===n&&!custom?'primary':''}" data-act="count" data-v="${n}" ${SET.mode==='all'?'disabled':''}>${n}개</button>`).join('')}
+        <input class="inp" type="number" min="1" max="${BANK.length}" placeholder="직접" data-act="countInput" value="${custom?SET.count:''}" style="width:90px;height:34px;padding:6px 10px" ${SET.mode==='all'?'disabled':''}>
+        <span style="flex:1"></span>
+        ${SET.mode!=='all'?`<button class="btn sm" data-act="randomize">↻ 균등 랜덤 배정</button>`:''}
+        <button class="btn sm" data-act="clearSel">선택 비우기</button>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hint">카테고리 필터 <span style="color:var(--dim)">· 목록과 랜덤 배정 범위에 적용</span></span><button class="btn xs" data-act="filterAll">전체 보기</button></div>
+      <div class="chips">${CATS.map((c,i)=>`<button class="chip ${SET.filter.includes(c.name)?'on':'off'}" data-act="filter" data-v="${esc(c.name)}">${i+1}. ${c.name}<em>${counts[c.name].sel}/${counts[c.name].tot}</em></button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h3><b>전체 질문</b><span style="display:flex;gap:12px;align-items:center">클릭해서 선택 · 상세 보기는 ⓘ<button class="btn sm primary" data-act="customQ">+ 질문 직접 입력</button></span></h3>
+      ${CATS.filter(c=>SET.filter.includes(c.name)).map(c=>{
+        const qs=BANK.filter(q=>q.category===c.name);
+        return `<div class="qgroup"><div class="qgroup-h"><b>${c.name}</b><span>${c.en}</span><span class="cnt-pill">${counts[c.name].sel} 선택</span></div>
+        ${qs.map(q=>{const n=BANK.indexOf(q)+1;const on=SEL.includes(q.id);
+          return `<div class="qrow ${on?'on':''}" data-act="pick" data-id="${q.id}"><span class="cb"></span><span class="qn">${pad2(n)}</span><span class="qt">${esc(q.question)}</span>
+          ${q.videoUrl?'<span class="tag vid">▶ 영상</span>':''}${q.sensitive?'<span class="tag warn">교사 검토</span>':''}
+          <button class="btn xs" data-act="detail" data-id="${q.id}" title="상세 보기">ⓘ</button></div>`}).join('')||'<div class="empty">이 카테고리에 질문이 없어요.</div>'}
+        </div>`}).join('')||'<div class="empty">카테고리 필터를 하나 이상 켜 주세요.</div>'}
+    </div>
+  </div>
+
+  <aside class="card selcard" style="position:sticky;top:96px">
+    <h3><b>오늘의 질문</b><button class="btn xs" data-act="customQ">+ 직접 입력</button></h3>
+    <div class="bigcount"><b>${SEL.length}</b><span>개 선택 ${SET.mode!=='all'?`· 목표 ${SET.count}개`:''}</span></div>
+    <div class="catbar">${CATS.map(c=>`<i class="${counts[c.name].sel?'f':''}" title="${c.name}"></i>`).join('')}</div>
+    <div class="hint" style="margin:-8px 0 14px">${usedCats}/8 카테고리 포함</div>
+    <div class="sellist" id="sellist">
+      ${SEL.map((id,i)=>{const q=byId(id);return `<div class="selitem" draggable="true" data-id="${id}">
+        <span class="grip">⋮⋮</span><span class="no">${i+1}</span>
+        <div class="body"><small>${esc(q.category)}</small><p>${esc(q.question)}</p></div>
+        <div class="ops"><button data-act="up" data-id="${id}" title="위로">▲</button><button data-act="down" data-id="${id}" title="아래로">▼</button>
+        <button data-act="video" data-id="${id}" class="${q.videoUrl?'has':''}" title="영상 등록">▶</button><button data-act="unpick" data-id="${id}" title="빼기">✕</button></div></div>`}).join('')||'<div class="empty">왼쪽 목록에서 질문을 고르거나<br>‘균등 랜덤 배정’을 눌러 주세요.</div>'}
+    </div>
+    <button class="btn go" style="width:100%;margin-top:18px;height:58px;font-size:18px" data-act="start">THE CHOICE 시작 ▶</button>
+  </aside>
+  </section>`;
+}
+function viewBank(){
+  return `<div class="card">
+    <div class="toolbar">
+      <b style="font-size:20px">질문 관리</b><span class="hint">${BANK.length}개 등록 · 수정 내용은 이 브라우저에 저장돼요</span><span class="grow"></span>
+      <select class="sel" id="bankCat" style="width:200px;height:40px;padding:6px 10px"><option value="">전체 카테고리</option>${CATS.map(c=>`<option ${bankCat===c.name?'selected':''}>${c.name}</option>`).join('')}</select>
+      <input class="inp" id="bankQ" placeholder="검색" value="${esc(bankQ)}" style="width:180px;height:40px;padding:6px 12px">
+      <button class="btn sm primary" data-act="addQ">+ 질문 추가</button>
+      <button class="btn sm" data-act="exportJSON">JSON 내보내기</button>
+      <button class="btn sm" data-act="importJSON">JSON 불러오기</button>
+      <button class="btn sm danger" data-act="restoreQ">기본 질문 복원</button>
+    </div>
+    <table class="tbl"><thead><tr><th style="width:50px">NO</th><th style="width:170px">카테고리</th><th>질문</th><th style="width:90px">자료</th><th style="width:200px">관리</th></tr></thead>
+    <tbody>${BANK.map((q,i)=>({q,i})).filter(({q})=>(!bankCat||q.category===bankCat)&&(!bankQ||(q.question+q.optionA+q.optionB).includes(bankQ))).map(({q,i})=>`<tr>
+      <td style="font-family:var(--mono);color:var(--mute)">${pad2(i+1)}</td>
+      <td style="color:var(--sub)">${esc(q.category)}</td>
+      <td><div style="font-weight:600">${esc(q.question)}</div><div class="hint" style="margin-top:4px"><span style="color:var(--red)">A</span> ${esc(q.optionA)} &nbsp; <span style="color:var(--blue)">B</span> ${esc(q.optionB)}</div>${q.note?`<div class="hint" style="color:var(--gold);margin-top:4px">※ ${esc(q.note)}</div>`:''}</td>
+      <td>${q.videoUrl?'<span class="tag vid">▶ 영상</span>':'<span class="tag">—</span>'}</td>
+      <td><div class="row" style="gap:6px"><button class="btn xs" data-act="mvQ" data-d="-1" data-id="${q.id}">▲</button><button class="btn xs" data-act="mvQ" data-d="1" data-id="${q.id}">▼</button><button class="btn xs" data-act="edit" data-id="${q.id}">수정</button><button class="btn xs danger" data-act="delQ" data-id="${q.id}">삭제</button></div></td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+let bankCat='',bankQ='';
+function viewRecords(){
+  const list=SESSIONS.slice().sort((a,b)=>b.created-a.created);
+  return `<div class="card">
+    <div class="toolbar"><b style="font-size:20px">수업 기록</b><span class="hint">${list.length}개 · 이 브라우저에 저장된 학급 단위 집계만 보관해요</span><span class="grow"></span>${list.length?'<button class="btn sm danger" data-act="clearRecords">기록 모두 삭제</button>':''}</div>
+    ${list.map(s=>{const done=s.questions.filter(q=>q.v1.a+q.v1.b>0).length;
+      return `<div class="rec"><div><b>${esc(s.title)}</b>${s.finished?'<span class="badge done">완료</span>':'<span class="badge live">진행 중</span>'}
+      <p>${fmtDate(s.created)} · 질문 ${s.questions.length}개 중 ${done}개 진행 · 학급 ${s.classSize}명</p></div>
+      <div class="row" style="gap:6px">${!s.finished?`<button class="btn sm" data-act="resumeRec" data-id="${s.id}">이어하기</button>`:''}<button class="btn sm" data-act="viewRec" data-id="${s.id}">자세히</button><button class="btn sm" data-act="csvRec" data-id="${s.id}">CSV</button><button class="btn sm danger" data-act="delRec" data-id="${s.id}">삭제</button></div></div>`}).join('')||'<div class="empty">아직 기록이 없어요. 수업을 진행하면 자동으로 저장됩니다.</div>'}
+  </div>`;
+}
+
+/* modal */
+function openModal(html,wide){
+  const el=document.createElement('div');el.className='mback';
+  el.innerHTML=`<div class="modal ${wide?'wide':''}"><button class="mx" data-close>✕</button>${html}</div>`;
+  el.addEventListener('mousedown',e=>{if(e.target===el)el.dataset.down='1'});
+  el.addEventListener('click',e=>{if((e.target===el&&el.dataset.down)||e.target.closest('[data-close]'))el.remove();el.dataset.down=''});
+  document.body.appendChild(el);return el;
+}
+function detailModal(id){
+  const q=byId(id);
+  const m=openModal(`<div class="eyebrow" style="font-size:12px">${esc(catEn(q.category))}</div><h2 style="margin-top:8px;line-height:1.45">${esc(q.question)}</h2>
+  <dl class="detail">
+   <dt>A · RED</dt><dd>${esc(q.optionA)}</dd><dt>B · BLUE</dt><dd>${esc(q.optionB)}</dd>
+   <dt>충돌하는 가치</dt><dd>${esc((q.values||[]).join('  ⟷  '))}\n${esc(q.discussionPoint)}</dd>
+   <dt>관련 인권 개념 · ${esc(q.concept||'')}</dt><dd>${esc(q.humanRightsInsight)}</dd>
+   <dt>세계인권선언</dt><dd>${esc(q.relatedDeclaration)}</dd>
+   <dt>더 생각해 볼 질문</dt><dd>${esc(q.thinkMore||'')}</dd>
+   <dt>영상</dt><dd>${q.videoUrl?esc(q.videoTitle||'(제목 없음)')+' — '+esc(q.videoUrl):'등록된 영상 없음'}</dd>
+   ${q.note?`<dt>메모</dt><dd style="color:var(--gold)">${esc(q.note)}</dd>`:''}
+  </dl><div class="mfoot"><button class="btn" data-close>닫기</button><button class="btn primary" data-edit="${q.id}">수정하기</button></div>`);
+  m.querySelector('[data-edit]').onclick=()=>{m.remove();editModal(id)};
+}
+function editModal(id,focusVideo,toSel,onDone){
+  const isNew=!id;
+  const q=isNew?{id:'u'+Date.now().toString(36),category:CATS[0].name,question:'',optionA:'',optionB:'',values:['',''],discussionPoint:'',concept:'',humanRightsInsight:'',relatedDeclaration:'',thinkMore:'',videoUrl:'',videoTitle:'',preVideoQuestion:'',postVideoQuestion:''}:clone(byId(id));
+  const f=(k,l,ta,ph='')=>`<div class="field"><label>${l}</label>${ta?`<textarea class="ta" data-f="${k}" placeholder="${esc(ph)}">${esc(q[k]||'')}</textarea>`:`<input class="inp" data-f="${k}" value="${esc(q[k]||'')}" placeholder="${esc(ph)}">`}</div>`;
+  const m=openModal(`<h2>${isNew?'질문 직접 입력':'질문 수정'}</h2><p class="hint" style="margin-bottom:18px">${isNew?'<b style="color:var(--txt)">질문과 A·B 선택지만 써도 돼요.</b> 해설과 영상은 비워 두어도 괜찮아요.':'저장하면 이후 시작하는 게임에 바로 반영돼요.'}</p>
+   <div class="field"><label>카테고리</label><select class="sel" data-f="category">${CATS.map(c=>`<option ${q.category===c.name?'selected':''}>${c.name}</option>`).join('')}</select></div>
+   ${f('question','딜레마 질문',true)}
+   <div class="grid2">${f('optionA','A 선택지 (RED)')}${f('optionB','B 선택지 (BLUE)')}</div>
+   ${isNew?'<details style="margin-top:8px"><summary class="btn sm" style="list-style:none;width:max-content">+ 해설 · 영상도 입력하기 (선택)</summary>':''}
+   <div class="sechead">HUMAN RIGHTS INSIGHT</div>
+   <div class="grid2"><div class="field"><label>A쪽 가치</label><input class="inp" data-v="0" value="${esc((q.values||[])[0]||'')}"></div><div class="field"><label>B쪽 가치</label><input class="inp" data-v="1" value="${esc((q.values||[])[1]||'')}"></div></div>
+   ${f('discussionPoint','충돌하는 가치 설명 (discussionPoint)',true)}
+   ${f('concept','관련 인권 개념 (제목)')}
+   ${f('humanRightsInsight','인권 해설',true)}
+   ${f('relatedDeclaration','관련 세계인권선언 조항 (첫 줄: 조항 제목 / 둘째 줄부터: 설명)',true)}
+   ${f('thinkMore','더 생각해 볼 질문')}
+   <div class="sechead" id="vsec">VIDEO · 선택</div>
+   ${f('videoUrl','유튜브 URL','', 'https://www.youtube.com/watch?v=... 또는 https://youtu.be/...')}
+   <div class="vthumb" id="vprev"></div>
+   <div style="height:14px"></div>
+   ${f('videoTitle','영상 제목')}
+   <div class="grid2">${f('preVideoQuestion','영상 보기 전 생각할 질문',true)}${f('postVideoQuestion','영상 본 후 토론 질문',true)}</div>
+   ${isNew?'</details>':''}
+   <div class="mfoot">${!isNew?'<button class="btn danger" data-del style="margin-right:auto">삭제</button>':''}<button class="btn" data-close>취소</button><button class="btn primary" data-save>저장</button></div>`);
+  const prev=()=>{const u=m.querySelector('[data-f=videoUrl]').value;const idv=ytId(u);
+    m.querySelector('#vprev').innerHTML=!u.trim()?'영상을 등록하지 않으면 게임 화면에 영상 버튼이 나타나지 않아요.':idv?`<img src="https://i.ytimg.com/vi/${idv}/mqdefault.jpg" alt="" onerror="this.style.opacity=.15"><div>영상 ID 인식됨 · <b style="font-family:var(--mono)">${idv}</b><br><span class="hint">게임 화면에서 인터넷 연결 시 재생됩니다.</span></div>`:'<span style="color:#ff9aa1">유튜브 주소를 인식하지 못했어요. 주소를 다시 확인해 주세요.</span>'};
+  m.querySelector('[data-f=videoUrl]').addEventListener('input',prev);prev();
+  if(focusVideo)setTimeout(()=>{m.querySelector('#vsec').scrollIntoView({behavior:'smooth'});m.querySelector('[data-f=videoUrl]').focus()},80);
+  m.querySelector('[data-save]').onclick=()=>{
+    $$('[data-f]',m).forEach(el=>q[el.dataset.f]=el.value.trim());
+    q.values=[m.querySelector('[data-v="0"]').value.trim(),m.querySelector('[data-v="1"]').value.trim()];
+    if(!q.question||!q.optionA||!q.optionB){toast('질문과 A·B 선택지를 입력해 주세요');return}
+    if(q.videoUrl&&!ytId(q.videoUrl)){toast('유튜브 주소를 확인해 주세요');return}
+    if(isNew)BANK.push(q);else BANK[BANK.findIndex(x=>x.id===q.id)]=q;
+    if(isNew&&toSel){SEL.push(q.id);if(SET.mode!=='manual'){SET.mode='manual';saveSet()}if(!SET.filter.includes(q.category)){SET.filter.push(q.category);saveSet()}saveSel()}
+    saveBank();m.remove();renderTeacher();toast(isNew?(toSel?'오늘의 질문에 추가했어요':'질문을 추가했어요'):'저장했어요');if(onDone)onDone();
+  };
+  const del=m.querySelector('[data-del]');if(del)del.onclick=async()=>{if(await ask('이 질문을 삭제할까요?',{ok:'삭제',danger:true})){delQ(q.id);m.remove()}};
+}
+function delQ(id){BANK=BANK.filter(q=>q.id!==id);SEL=SEL.filter(x=>x!==id);saveBank();saveSel();renderTeacher();toast('삭제했어요')}
+function recModal(id){
+  const s=SESSIONS.find(x=>x.id===id);if(!s)return;
+  const st=sessStats(s);
+  const m=openModal(`<div class="eyebrow" style="font-size:12px">${fmtDate(s.created)}</div><h2 style="margin-top:6px">${esc(s.title)}</h2>
+  <p class="hint">질문 ${s.questions.length}개 · 진행 ${st.played}개 · 생각을 바꾼 학생 누적 ${st.changed}명 · 학급 ${s.classSize}명</p>
+  <table class="tbl" style="margin-top:18px"><thead><tr><th>NO</th><th>카테고리</th><th>질문</th><th>처음 A:B</th><th>최종 A:B</th><th>생각 바꿈</th></tr></thead><tbody>
+  ${s.questions.map((q,i)=>`<tr><td>${i+1}</td><td style="color:var(--sub)">${esc(q.category)}</td><td>${esc(q.question)}</td><td style="font-family:var(--mono)"><span style="color:var(--red)">${q.v1.a}</span> : <span style="color:var(--blue)">${q.v1.b}</span></td><td style="font-family:var(--mono)"><span style="color:var(--red)">${q.v2.a}</span> : <span style="color:var(--blue)">${q.v2.b}</span></td><td style="font-family:var(--mono)">${changedOf(q)}</td></tr>`).join('')}
+  </tbody></table>
+  ${s.survey.enabled?`<div class="sechead">우리 반의 인권 관련 생각과 태도 변화</div><table class="tbl"><thead><tr><th>문항</th><th>사전 그렇다 · 모르겠다 · 아니다</th><th>사후 그렇다 · 모르겠다 · 아니다</th><th>‘그렇다’ 변화</th></tr></thead><tbody>
+  ${s.survey.items.map((t,i)=>{const x=norm3(s.survey.pre[i]),y=norm3(s.survey.post[i]);return `<tr><td>${esc(t)}</td><td style="font-family:var(--mono)">${x.join(' · ')}</td><td style="font-family:var(--mono)">${y.join(' · ')}</td><td>${fmtD(shareOf(x,0),shareOf(y,0))}</td></tr>`}).join('')}</tbody></table>`:''}
+  <div class="mfoot"><button class="btn" data-close>닫기</button><button class="btn primary" data-csv>CSV 내보내기</button></div>`,true);
+  m.querySelector('[data-csv]').onclick=()=>exportCSV(s);
+}
+
+/* teacher events */
+$('#ttabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){TAB=b.dataset.tab;renderTeacher();scrollTo(0,0)}});
+$('#btnStart').onclick=()=>startGame();
+$('#brandHome').onclick=()=>{TAB='intro';renderTeacher();scrollTo(0,0)};
+$('#btnResume').onclick=()=>resumeGame(CUR);
+$('#tmain').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.set){let v=t.value;if(['classSize','speech'].includes(t.dataset.set))v=clamp(parseInt(v)||0,t.dataset.set==='speech'?10:1,t.dataset.set==='speech'?600:60);SET[t.dataset.set]=v;saveSet()}
+  if(t.dataset.survey!=null){SURVEY[+t.dataset.survey]=t.value;store.set('survey',SURVEY)}
+  if(t.id==='bankQ'){bankQ=t.value;const pos=t.selectionStart;renderTeacher();const n=$('#bankQ');n.focus();n.setSelectionRange(pos,pos)}
+});
+$('#tmain').addEventListener('keydown',e=>{if(e.target.id==='homeCnt'&&e.key==='Enter')e.target.blur()});
+$('#tmain').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='homeCnt'){homeCount(t.value);return}
+  if(t.dataset.act==='countInput'){const n=clamp(parseInt(t.value)||1,1,BANK.length);setCount(n)}
+  if(t.id==='bankCat'){bankCat=t.value;renderTeacher()}
+  if(t.dataset.set==='classSize'||t.dataset.set==='speech')t.value=SET[t.dataset.set];
+});
+function setCount(n){SET.count=n;saveSet();if(SET.mode==='random'){SEL=balancedFill(SEL,n);saveSel()}renderTeacher()}
+$('#tmain').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='detail'){e.stopPropagation();detailModal(id);return}
+  switch(a){
+    case 'toggle':SET[b.dataset.key]=!SET[b.dataset.key];saveSet();if(b.dataset.key==='survey')renderTeacher();else b.classList.toggle('on',SET[b.dataset.key]);break;
+    case 'mode':SET.mode=b.dataset.v;saveSet();
+      if(SET.mode==='all'){SEL=BANK.filter(usable).map(q=>q.id);saveSel()}
+      else if(SET.mode==='random'){SEL=balancedFill([],SET.count);saveSel();toast(`카테고리별로 고르게 ${SEL.length}개를 배정했어요`)}
+      renderTeacher();break;
+    case 'count':setCount(+b.dataset.v);break;
+    case 'randomize':SEL=balancedFill([],SET.count);saveSel();renderTeacher();toast(`카테고리별로 고르게 ${SEL.length}개를 배정했어요`);break;
+    case 'clearSel':SEL=[];saveSel();if(SET.mode==='all'){SET.mode='manual';saveSet()}renderTeacher();break;
+    case 'filterAll':SET.filter=CATS.map(c=>c.name);saveSet();renderTeacher();break;
+    case 'filter':{const v=b.dataset.v;SET.filter=SET.filter.includes(v)?SET.filter.filter(x=>x!==v):[...SET.filter,v];SET.filter=CATS.map(c=>c.name).filter(n=>SET.filter.includes(n));saveSet();renderTeacher();break}
+    case 'pick':{if(SEL.includes(id))SEL=SEL.filter(x=>x!==id);else SEL.push(id);if(SET.mode==='all'){SET.mode='manual';saveSet()}saveSel();renderTeacher();break}
+    case 'unpick':SEL=SEL.filter(x=>x!==id);if(SET.mode==='all'){SET.mode='manual';saveSet()}saveSel();renderTeacher();break;
+    case 'up':case 'down':{const i=SEL.indexOf(id),j=i+(a==='up'?-1:1);if(j<0||j>=SEL.length)return;[SEL[i],SEL[j]]=[SEL[j],SEL[i]];saveSel();renderTeacher();break}
+    case 'video':editModal(id,true);break;
+    case 'start':startGame();break;
+    case 'openPick':pickModal();break;
+    case 'toPrep':TAB='prep';renderTeacher();scrollTo(0,0);break;
+    case 'toHome':TAB='home';renderTeacher();scrollTo(0,0);break;
+    case 'surveyEdit':surveyModal();break;
+    case 'reroll':SET.mode='random';saveSet();SEL=balancedFill([],SET.count);saveSel();renderTeacher();toast('새 질문을 뽑았어요');break;
+    case 'hcnt':homeCount((+SET.count||5)+(+b.dataset.d));break;
+    case 'cls':SET.classSize=clamp((+SET.classSize||0)+(+b.dataset.d),1,60);saveSet();renderTeacher();break;
+    case 'addQ':editModal(null);break;
+    case 'customQ':editModal(null,false,true);break;
+    case 'edit':editModal(id);break;
+    case 'delQ':if(await ask('이 질문을 삭제할까요?\n오늘의 질문 목록에서도 빠집니다.',{ok:'삭제',danger:true}))delQ(id);break;
+    case 'mvQ':{const i=BANK.findIndex(q=>q.id===id),j=i+(+b.dataset.d);if(j<0||j>=BANK.length)return;[BANK[i],BANK[j]]=[BANK[j],BANK[i]];saveBank();renderTeacher();break}
+    case 'restoreQ':if(await ask('기본 질문 31개(30번 원문 포함)로 되돌릴까요?\n직접 추가하거나 수정한 질문과 등록한 영상이 모두 사라집니다.',{ok:'복원',danger:true})){BANK=clone(DEFAULT_QUESTIONS);saveBank();SEL=balancedFill([],SET.count);saveSel();renderTeacher();toast('기본 질문으로 복원했어요')}break;
+    case 'exportJSON':download('the-choice-questions.json',JSON.stringify(BANK,null,2),'application/json');break;
+    case 'importJSON':{const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=()=>{const fr=new FileReader();fr.onload=async()=>{try{const arr=JSON.parse(fr.result);if(!Array.isArray(arr)||!arr.every(q=>q.question&&q.optionA&&q.optionB))throw 0;
+        arr.forEach((q,i)=>{if(!q.id)q.id='i'+Date.now().toString(36)+i;if(!CATS.some(c=>c.name===q.category))q.category=C8;q.values=q.values||['',''];['discussionPoint','concept','humanRightsInsight','relatedDeclaration','thinkMore','videoUrl','videoTitle','preVideoQuestion','postVideoQuestion'].forEach(k=>q[k]=q[k]||'')});
+        const replace=await ask(`${arr.length}개의 질문을 불러왔어요.\n기존 질문을 바꿀까요, 뒤에 추가할까요?`,{ok:'기존 질문 바꾸기',cancel:'뒤에 추가'});
+        if(replace)BANK=arr;else{const ids=new Set(BANK.map(q=>q.id));arr.forEach(q=>{if(ids.has(q.id))q.id+='_'+Math.random().toString(36).slice(2,6);BANK.push(q)})}
+        saveBank();SEL=SEL.filter(x=>byId(x));saveSel();renderTeacher();toast('질문을 불러왔어요')}catch(err){toast('올바른 질문 JSON 파일이 아니에요')}};fr.readAsText(inp.files[0])};inp.click();break}
+    case 'restoreSurvey':if(await ask('사전·사후 문항을 기본 문항으로 되돌릴까요?',{ok:'복원'})){SURVEY=clone(DEFAULT_SURVEY);store.set('survey',SURVEY);renderTeacher()}break;
+    case 'viewRec':recModal(id);break;
+    case 'csvRec':exportCSV(SESSIONS.find(s=>s.id===id));break;
+    case 'resumeRec':resumeGame(id);break;
+    case 'delRec':if(await ask('이 수업 기록을 삭제할까요?',{ok:'삭제',danger:true})){SESSIONS=SESSIONS.filter(s=>s.id!==id);if(CUR===id){CUR=null;store.set('current',null)}saveSessions();renderTeacher()}break;
+    case 'clearRecords':if(await ask('모든 수업 기록을 삭제할까요?\n되돌릴 수 없어요.',{ok:'모두 삭제',danger:true})){SESSIONS=[];CUR=null;store.set('current',null);saveSessions();renderTeacher()}break;
+  }
+});
+/* drag reorder */
+$('#tmain').addEventListener('dragstart',e=>{const it=e.target.closest('.selitem');if(!it)return;dragId=it.dataset.id;it.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('#tmain').addEventListener('dragover',e=>{const it=e.target.closest('.selitem');if(!it||!dragId)return;e.preventDefault();$$('.selitem.over').forEach(x=>x.classList.remove('over'));it.classList.add('over')});
+$('#tmain').addEventListener('drop',e=>{const it=e.target.closest('.selitem');if(!it||!dragId)return;e.preventDefault();const to=it.dataset.id;if(to!==dragId){const i=SEL.indexOf(dragId);SEL.splice(i,1);const j=SEL.indexOf(to);const r=it.getBoundingClientRect();SEL.splice(e.clientY>r.top+r.height/2?j+1:j,0,dragId);saveSel()}dragId=null;renderTeacher()});
+$('#tmain').addEventListener('dragend',()=>{dragId=null;$$('.selitem').forEach(x=>x.classList.remove('dragging','over'))});
+
+/* =========================================================
+   SESSION
+   ========================================================= */
+let S=null; // active session
+let SLIDES=[];
+let IDX=0;
+const avg=arr=>{if(!arr)return null;const n=arr.reduce((a,b)=>a+b,0);if(!n)return null;return arr.reduce((s,c,i)=>s+c*(i+1),0)/n};
+const sum=arr=>arr.reduce((a,b)=>a+b,0);
+function changedOf(q){const m=q.mv.ab+q.mv.ba;if(m>0)return m;return Math.abs(q.v2.a-q.v1.a)}
+function sessStats(s){return{played:s.questions.filter(q=>q.v1.a+q.v1.b>0).length,changed:s.questions.reduce((a,q)=>a+changedOf(q),0),cats:[...new Set(s.questions.map(q=>q.category))]}}
+function newSession(){
+  return{id:'s'+Date.now().toString(36),created:Date.now(),title:SET.title||'THE CHOICE',classSize:+SET.classSize||0,speech:+SET.speech||60,video:!!SET.video,
+    questions:SEL.map(id=>Object.assign(clone(byId(id)),{v1:{a:0,b:0},mv:{ab:0,ba:0},v2:{a:0,b:0},manual:false})),
+    survey:{enabled:!!SET.survey,items:SURVEY.slice(0,5),pre:SURVEY.slice(0,5).map(()=>[0,0,0]),post:SURVEY.slice(0,5).map(()=>[0,0,0]),man:{pre:SURVEY.slice(0,5).map(()=>false),post:SURVEY.slice(0,5).map(()=>false)}},
+    slide:0,finished:false};
+}
+function persist(){if(!S)return;const i=SESSIONS.findIndex(x=>x.id===S.id);if(i<0)SESSIONS.push(S);else SESSIONS[i]=S;if(SESSIONS.length>60)SESSIONS=SESSIONS.slice(-60);saveSessions()}
+async function startGame(){
+  if(!SEL.length){toast('먼저 질문을 하나 이상 선택해 주세요');return}
+  const cur=CUR&&SESSIONS.find(s=>s.id===CUR&&!s.finished);
+  if(cur){const fresh=await ask('진행 중인 수업이 있어요.\n새 수업을 시작할까요? (이전 수업은 기록에 남아요)',{ok:'새로 시작',cancel:'이어하기'});if(!fresh){resumeGame(cur.id);return}}
+  S=newSession();CUR=S.id;store.set('current',CUR);persist();openGame(0);
+}
+function resumeGame(id){const s=SESSIONS.find(x=>x.id===id);if(!s){toast('기록을 찾을 수 없어요');return}
+  if(s.survey){s.survey.pre=s.survey.pre.map(norm3);s.survey.post=s.survey.post.map(norm3);s.survey.man=s.survey.man||{pre:s.survey.pre.map(()=>true),post:s.survey.post.map(()=>true)}}S=s;CUR=s.id;store.set('current',CUR);openGame(s.slide||0)}
+function buildSlides(){
+  const L=[{t:'intro'}];
+  if(S.survey.enabled){L.push({t:'svIntro',ph:'pre'});S.survey.items.forEach((_,i)=>L.push({t:'svItem',ph:'pre',i}))}
+  S.questions.forEach((q,qi)=>['reveal','move','debate','rethink','result','insight'].forEach(t=>L.push({t,qi})));
+  if(S.survey.enabled){L.push({t:'svIntro',ph:'post'});S.survey.items.forEach((_,i)=>L.push({t:'svItem',ph:'post',i}));L.push({t:'svCompare'})}
+  L.push({t:'summary'},{t:'outro'});
+  return L;
+}
+function openGame(at){
+  SLIDES=buildSlides();IDX=-1;
+  $('#teacher').classList.add('hidden');$('#game').classList.remove('hidden');
+  fitStage();
+  go(clamp(at,0,SLIDES.length-1),1,true);
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}
+}
+async function exitGame(force){
+  if(!force&&!await ask('교사 화면으로 나갈까요?\n지금까지의 진행 상황은 저장되어 이어서 할 수 있어요.',{ok:'나가기'}))return;
+  stopTimer();clearMoveTimer();
+  persist();
+  $('#game').classList.add('hidden');$('#teacher').classList.remove('hidden');$('#slides').innerHTML='';$('#ovl').innerHTML='';
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  renderTeacher();
+}
+function fitStage(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fitStage);
+
+/* =========================================================
+   GAME NAV
+   ========================================================= */
+const STEP_NAMES={reveal:'QUESTION',move:'MOVE',debate:'DEBATE',rethink:'RE-THINK',result:'RESULT',insight:'INSIGHT'};
+const STEP_ORDER=['reveal','move','debate','rethink','result','insight'];
+const STEP_KR={reveal:'질문',move:'이동',debate:'토론',rethink:'다시 이동',result:'결과',insight:'해설'};
+let slideAPI=null;
+function go(i,dir,instant){
+  if(i<0||i>=SLIDES.length||i===IDX)return;
+  if($('#ovl').children.length)$('#ovl').innerHTML='';
+  stopTimer();clearMoveTimer();
+  const back=dir<0;
+  IDX=i;S.slide=i;
+  const sd=SLIDES[i];
+  if(sd.t==='summary'&&!S.finished){S.finished=true}
+  persist();
+  const old=$$('#slides .slide');
+  old.forEach(o=>{o.classList.remove('enter');o.classList.add('leave');setTimeout(()=>o.remove(),460)});
+  const el=document.createElement('div');
+  el.className='slide s-'+sd.t+(instant?'':' enter')+(back?' back':'');
+  const R=RENDER[sd.t](sd);
+  el.innerHTML=R.html;
+  $('#slides').appendChild(el);
+  slideAPI=R;
+  if(R.mount)R.mount(el);
+  updateChrome();
+}
+function next(){if(slideAPI&&slideAPI.onNext&&slideAPI.onNext()===false)return;go(IDX+1,1)}
+function prev(){go(IDX-1,-1)}
+function updateChrome(){
+  const sd=SLIDES[IDX];
+  $('#gPrev').disabled=IDX===0;
+  $('#gNext').disabled=IDX===SLIDES.length-1;
+  $('#gBar').style.width=((IDX+1)/SLIDES.length*100)+'%';
+  let crumb='';
+  if(sd.qi!=null){crumb=`Q<b>${pad2(sd.qi+1)}</b> / ${pad2(S.questions.length)} &nbsp;·&nbsp; <b>${STEP_NAMES[sd.t]}</b>`;
+    $('#gStepper').innerHTML=STEP_ORDER.map((t,k)=>`<button data-step="${SLIDES.findIndex(s=>s.qi===sd.qi&&s.t===t)}" class="${t===sd.t?'on':STEP_ORDER.indexOf(sd.t)>k?'done':''}">${STEP_KR[t]}</button>`).join('<i>›</i>');}
+  else{crumb={intro:'',svIntro:sd.ph==='pre'?'<b>BEFORE</b> · <span class="k">생각 점검</span>':'<b>AFTER</b> · <span class="k">생각 점검</span>',svItem:`${sd.ph==='pre'?'<b>BEFORE</b>':'<b>AFTER</b>'} · ${pad2(sd.i+1)} / ${pad2(S.survey.items.length)}`,svCompare:'<b>CHANGE</b>',summary:'<b>RECORD</b>',outro:''}[sd.t];$('#gStepper').innerHTML=''}
+  $('#gCrumb').innerHTML=crumb;
+  $('.g-mark').style.opacity=sd.t==='intro'||sd.t==='outro'?0:.9;
+}
+$('#gNext').onclick=()=>next();
+$('#gStepper').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){const n=+b.dataset.step;if(n!==IDX)go(n,n>IDX?1:-1)}});
+$('#gPrev').onclick=()=>prev();
+$('#gExit').onclick=()=>exitGame();
+$('#gFull').onclick=()=>toggleFS();
+$('#gMenu').onclick=()=>openMenu();
+function toggleFS(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>toast('이 브라우저에서는 전체화면을 지원하지 않아요'))}
+document.addEventListener('keydown',e=>{
+  if($('#game').classList.contains('hidden'))return;
+  const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+  const ov=$('#ovl').firstElementChild;
+  if(ov){
+    if(e.key==='Escape'){if(ov.dataset.confirm){const c=ov.querySelector('[data-r="0"]');c&&c.click()}else closeOv()}
+    else if(ov.dataset.pad){padKey(e.key)}
+    else if(e.key==='Enter'&&ov.dataset.confirm){ov.querySelector('[data-r="1"]').click()}
+    e.preventDefault();return;
+  }
+  if(['ArrowRight','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key===' '){e.preventDefault();if(SLIDES[IDX].t==='debate')toggleTimer();else next()}
+  else if(e.key==='f'||e.key==='F')toggleFS();
+  else if(e.key==='m'||e.key==='M')openMenu();
+  else if(e.key==='Home')go(0,-1);
+});
+function closeOv(){const v=$('#ovl');v.innerHTML=''}
+
+/* counters (game) */
+function counter(key,val,tone,size){return `<div class="cnt ${tone||'neu'} ${size||''}" data-key="${key}"><button class="cnt-btn" data-c="-1" aria-label="빼기">−</button><input class="cnt-num" data-c="pad" value="${val}" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="인원 입력"><button class="cnt-btn" data-c="1" aria-label="더하기">+</button></div>`}
+function getKey(k){const sd=SLIDES[IDX];const p=k.split('.');
+  if(p[0]==='pre'||p[0]==='post')return S.survey[p[0]][+p[1]][+p[2]];
+  const q=S.questions[sd.qi];return q[p[0]][p[1]];}
+function setKey(k,v){const sd=SLIDES[IDX];const p=k.split('.');v=clamp(v|0,0,999);
+  if(p[0]==='pre'||p[0]==='post'){const ph=p[0],i=+p[1],k=+p[2],a=S.survey[ph][i];a[k]=v;
+    if(k===2)S.survey.man[ph][i]=true;
+    if(!S.survey.man[ph][i])a[2]=a[0]+a[1]>0?Math.max(0,(S.classSize||0)-a[0]-a[1]):0;
+    $$(`.cnt[data-key^="${ph}.${i}."] .cnt-num`).forEach(n=>setNum(n,getKey(n.closest('.cnt').dataset.key)));}
+  else{const q=S.questions[sd.qi];q[p[0]][p[1]]=v;
+    if(p[0]==='v2')q.manual=true;
+    if(p[0]==='mv'){q.mv.ab=Math.min(q.mv.ab,q.v1.a);q.mv.ba=Math.min(q.mv.ba,q.v1.b);q.manual=false}
+    if((p[0]==='mv'||p[0]==='v1')&&!q.manual)recalcV2(q);
+  }
+  persist();
+  $$(`.cnt[data-key="${k}"] .cnt-num`).forEach(n=>{setNum(n,getKey(k));n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')});
+  if(slideAPI&&slideAPI.update)slideAPI.update();
+}
+function recalcV2(q){q.v2.a=Math.max(0,q.v1.a-q.mv.ab+q.mv.ba);q.v2.b=Math.max(0,q.v1.b-q.mv.ba+q.mv.ab)}
+$('#stage').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b)return;
+  const k=b.closest('.cnt').dataset.key;
+  if(b.dataset.c==='pad')return;
+  sfx('tick');setKey(k,getKey(k)+(+b.dataset.c));
+});
+function setNum(n,v){if(document.activeElement!==n)n.value=v}
+// 손가락(전자칠판) → 큰 숫자 키패드 / 마우스·키보드 → 바로 타이핑
+$('#stage').addEventListener('pointerdown',e=>{const n=e.target.closest('input.cnt-num');if(n&&e.pointerType==='touch'){e.preventDefault();openPad(n.closest('.cnt').dataset.key)}});
+$('#stage').addEventListener('focusin',e=>{const n=e.target.closest('input.cnt-num');if(n)setTimeout(()=>n.select(),0)});
+$('#stage').addEventListener('click',e=>{const n=e.target.closest('input.cnt-num');if(n)n.select()});
+$('#stage').addEventListener('touchstart',e=>{const n=e.target.closest('input.cnt-num');if(n){e.preventDefault();n.blur();openPad(n.closest('.cnt').dataset.key)}},{passive:false});
+$('#stage').addEventListener('input',e=>{const n=e.target.closest('input.cnt-num');if(n)n.value=n.value.replace(/\D/g,'').slice(0,3)});
+$('#stage').addEventListener('keydown',e=>{const n=e.target.closest('input.cnt-num');if(!n)return;
+  if(e.key==='Enter'){e.preventDefault();n.blur()}
+  else if(e.key==='Escape'){n.value=getKey(n.closest('.cnt').dataset.key);n.blur()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const k=n.closest('.cnt').dataset.key;n.blur();setKey(k,getKey(k)+(e.key==='ArrowUp'?1:-1));n.focus()}});
+$('#stage').addEventListener('focusout',e=>{const n=e.target.closest('input.cnt-num');if(!n)return;const k=n.closest('.cnt').dataset.key;const v=parseInt(n.value);
+  if(isNaN(v)){n.value=getKey(k);return}if(v!==getKey(k))setKey(k,v);else n.value=v});
+/* keypad */
+let padState=null;
+function openPad(k){
+  padState={k,v:''};
+  const label=k.startsWith('v1.a')||k.startsWith('v2.a')?'RED TEAM (A) 인원':k.startsWith('v1.b')||k.startsWith('v2.b')?'BLUE TEAM (B) 인원':k==='mv.ab'?'RED → BLUE 이동한 학생 수':k==='mv.ba'?'BLUE → RED 이동한 학생 수':(()=>{const p=k.split('.');return `‘${SCALE3[+p[2]].l}’ 학생 수`})();
+  const el=document.createElement('div');el.className='ov';el.dataset.pad='1';
+  el.innerHTML=`<div class="pad"><h4>${label}</h4><div class="disp" id="padDisp">${getKey(k)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-p="${n}">${n}</button>`).join('')}<button class="fn" data-p="C">지우기</button><button data-p="0">0</button><button class="fn" data-p="B">⌫</button><button class="fn" data-p="X" style="grid-column:span 1">취소</button><button class="ok" data-p="OK" style="grid-column:span 2">확인</button></div></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)padKey(b.dataset.p);else if(e.target===el)closeOv()});
+  $('#ovl').innerHTML='';$('#ovl').appendChild(el);
+}
+function padKey(p){
+  if(!padState)return;
+  if(p==='Escape'||p==='X'){closeOv();return}
+  if(p==='Enter'||p==='OK'){if(padState.v!=='')setKey(padState.k,parseInt(padState.v));closeOv();return}
+  if(p==='C'||p==='Delete')padState.v='';
+  else if(p==='B'||p==='Backspace')padState.v=padState.v.slice(0,-1);
+  else if(/^\d$/.test(p)&&padState.v.length<3)padState.v=(padState.v==='0'?'':padState.v)+p;
+  const d=$('#padDisp');if(d)d.textContent=padState.v===''?'0':padState.v;sfx('tick');
+}
+/* menu */
+function openMenu(){
+  const sd=SLIDES[IDX];const curQ=sd.qi;
+  const firstOf=t=>SLIDES.findIndex(s=>s.t===t);
+  const el=document.createElement('div');el.className='ov';
+  const qItems=S.questions.map((q,qi)=>{const played=q.v1.a+q.v1.b>0;return `<div class="mi ${curQ===qi?'cur':''}"><span class="n">${pad2(qi+1)}</span><p><small>${esc(q.category)}${played?' · 진행함':''}</small>${esc(q.question)}</p><div class="steps">${STEP_ORDER.map(t=>`<button class="${played&&t==='result'?'dn':''}" data-go="${SLIDES.findIndex(s=>s.qi===qi&&s.t===t)}">${{reveal:'질문',move:'이동',debate:'토론',rethink:'재이동',result:'결과',insight:'해설'}[t]}</button>`).join('')}</div></div>`}).join('');
+  el.innerHTML=`<div class="menu"><div class="menu-h"><h3>CONTENTS</h3><button class="gbtn sm" data-x>닫기</button></div>
+   <div class="menu-act">
+    <button class="gbtn sm" data-go="0">처음 화면</button>
+    ${S.survey.enabled?`<button class="gbtn sm" data-go="${firstOf('svIntro')}">사전 조사</button><button class="gbtn sm" data-go="${SLIDES.findIndex(s=>s.t==='svIntro'&&s.ph==='post')}">사후 조사</button><button class="gbtn sm" data-go="${firstOf('svCompare')}">생각 변화 비교</button>`:''}
+    <button class="gbtn sm" data-go="${firstOf('summary')}">토론 기록</button>
+    ${curQ!=null?`<span style="flex:1"></span><button class="gbtn sm" data-skip>이 질문 건너뛰기 →</button><button class="gbtn sm" data-redo>이 질문 다시 하기 ↺</button>`:''}
+   </div>
+   <div class="menu-list">${qItems}</div></div>`;
+  el.addEventListener('click',async e=>{
+    const g=e.target.closest('[data-go]');
+    if(g){const n=+g.dataset.go;closeOv();if(n>=0&&n!==IDX)go(n,n>IDX?1:-1);return}
+    if(e.target.closest('[data-x]')||e.target===el){closeOv();return}
+    if(e.target.closest('[data-skip]')){closeOv();const n=SLIDES.findIndex(s=>s.qi===curQ+1&&s.t==='reveal');go(n>=0?n:SLIDES.findIndex((s,k)=>k>IDX&&s.qi==null),1);return}
+    if(e.target.closest('[data-redo]')){closeOv();if(await ask('이 질문의 투표 결과를 지우고 처음부터 다시 진행할까요?',{ok:'다시 하기',danger:true})){const q=S.questions[curQ];q.v1={a:0,b:0};q.mv={ab:0,ba:0};q.v2={a:0,b:0};q.manual=false;delete DEB[curQ];persist();const n=SLIDES.findIndex(s=>s.qi===curQ&&s.t==='reveal');IDX=-1;go(n,-1)}}
+  });
+  $('#ovl').innerHTML='';$('#ovl').appendChild(el);
+}
+
+/* =========================================================
+   SLIDE RENDERERS
+   ========================================================= */
+const words=(t,d=0)=>esc(t).split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i};--d:${d}s">${w}</span>`).join(' ');
+const qSize=t=>{const n=t.length;return n<=34?96:n<=50?84:n<=66?74:n<=82?66:58};
+function countUp(el,to,dur=1600,from=0,dec=0){const st=performance.now();const f=t=>{const p=Math.min(1,(t-st)/dur);const e=1-Math.pow(1-p,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const pct=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
+
+const RENDER={
+intro(){
+  const cats=new Set(S.questions.map(q=>q.category)).size;
+  const L='CHOICE'.split('');
+  return{html:`<div class="glow r"></div><div class="glow b"></div>
+  <div class="intro-meta eyebrow fi" style="--d:.2s">12.10 <span class="dot"></span> HUMAN RIGHTS DAY <span class="dot"></span> <span class="k">${esc(S.title)}</span></div>
+  <div class="center">
+    <div class="logo"><div class="logo-the">THE</div><div class="logo-choice">${L.map((c,i)=>`<span class="${i<3?'l':'r'}" style="--i:${i}">${c}</span>`).join('')}</div></div>
+    <div class="slit"></div>
+    <div class="intro-sub">당신의 <b>선택</b>은?</div>
+    <div class="intro-foot fu" style="--d:2.8s">
+      <div class="intro-stat"><b>${pad2(S.questions.length)}</b>QUESTIONS</div>
+      <button class="btn-start" id="btnGo"><span>START</span></button>
+      <div class="intro-stat"><b>${pad2(cats)}</b>CATEGORIES</div>
+    </div>
+  </div>`,
+  mount(el){setTimeout(()=>sfx('hit'),900);el.querySelector('#btnGo').onclick=()=>{sfx('rise');const f=document.createElement('div');f.className='flash';$('#stage').appendChild(f);setTimeout(()=>f.remove(),800);next()}}}
+},
+svIntro(sd){
+  const pre=sd.ph==='pre';
+  return{html:`<div class="glow g" style="width:800px;height:500px;left:560px;top:300px;opacity:.12"></div><div class="center" style="padding:0 200px">
+   <div class="eyebrow fi">${pre?'BEFORE THE GAME':'AFTER THE GAME'} <span class="dot"></span> <span class="k">우리 반 생각 점검</span></div>
+   <h1 class="fu" style="--d:.2s;font-size:88px;font-weight:800;margin-top:34px;letter-spacing:-.02em;line-height:1.25">${pre?'게임을 시작하기 전에<br>우리 반의 생각을 살펴볼까요?':'토론을 마친 지금,<br>우리 반의 생각은 어떤가요?'}</h1>
+   <p class="fu" style="--d:.4s;font-size:34px;color:var(--sub);margin-top:40px;line-height:1.6">문장을 듣고 <b style="color:var(--gold)">그렇다</b> · <b style="color:#fff">잘 모르겠다</b> · <b style="color:#aeb3bf">아니다</b> 중에<br>손을 들어 주세요. 정답은 없어요.</p>
+  </div>`};
+},
+svItem(sd){
+  const arr=S.survey[sd.ph][sd.i];
+  return{html:`<div class="sv-head"><div class="eyebrow fi">${sd.ph==='pre'?'BEFORE':'AFTER'} <span class="dot"></span> <b>${pad2(sd.i+1)}</b> / ${pad2(S.survey.items.length)}</div><h2>${words(S.survey.items[sd.i],.1)}</h2></div>
+  <div class="sv3">${SCALE3.map((o,k)=>`<div class="col fu" style="--c:${o.c};--d:${.5+k*.08}s"><div class="fill" data-fill="${k}"></div><div class="lb">${o.l}</div>${counter(`${sd.ph}.${sd.i}.${k}`,arr[k],'neu','sm')}<div class="pc" data-pc="${k}">—</div><div class="auto">${k===2?'<span id="svAuto"></span>':''}</div></div>`).join('')}</div>
+  <div class="sv-foot"><span>응답<b id="svN">0</b></span>${sd.ph==='post'?`<span>사전 ‘그렇다’<b>${fmtP(shareOf(S.survey.pre[sd.i],0))}</b></span>`:''}</div>`,
+  update(){const a=S.survey[sd.ph][sd.i];const n=sum(a);$('#svN').textContent=`${n}명${S.classSize?' / '+S.classSize+'명':''}`;
+    const mx=Math.max(1,...a);a.forEach((c,k)=>{const f=$(`[data-fill="${k}"]`);if(f)f.style.height=(c/mx*100)+'%';const pc=$(`[data-pc="${k}"]`);if(pc)pc.textContent=n?Math.round(c/n*100)+'%':'—'});
+    const man=S.survey.man[sd.ph][sd.i];$('#svAuto').innerHTML=man?'<button id="svAutoBtn">자동 계산으로</button>':'학급 인원에서 자동 계산';
+    const bt=$('#svAutoBtn');if(bt)bt.onclick=()=>{S.survey.man[sd.ph][sd.i]=false;setKey(`${sd.ph}.${sd.i}.0`,a[0])}},
+  mount(){const a=S.survey[sd.ph][sd.i];
+    $$(`.cnt[data-key="${sd.ph}.${sd.i}.2"] .cnt-num`).forEach(n=>setNum(n,a[2]));this.update()}};
+},
+reveal(sd){
+  const q=S.questions[sd.qi];const hasV=S.video&&ytId(q.videoUrl);
+  return{html:`<div class="bignum">${pad2(sd.qi+1)}</div>
+  <div class="glow r" style="width:700px;height:400px;left:-200px;bottom:-100px;opacity:.18"></div><div class="glow b" style="width:700px;height:400px;right:-200px;bottom:-100px;opacity:.2"></div>
+  <div class="qnum"><div class="eyebrow fi">QUESTION <b>${pad2(sd.qi+1)}</b><span class="dot"></span><span class="k">${esc(q.category)}</span> · ${esc(catEn(q.category))}</div></div>
+  ${hasV?`<button class="gbtn sm vidbtn fi" style="--d:1.5s" id="vidBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>영상 자료</button>`:''}
+  <div class="qbox"><div class="qline"></div><div class="qtext" style="font-size:${qSize(q.question)}px">${words(q.question,.5)}</div></div>
+  <div class="opts">
+    <div class="opt a" style="--d:${.9+q.question.split(/\s+/).length*.065}s"><span class="L">A</span><span class="team">RED</span>${esc(q.optionA)}</div>
+    <div class="opt b" style="--d:${1.05+q.question.split(/\s+/).length*.065}s"><span class="L">B</span><span class="team">BLUE</span>${esc(q.optionB)}</div>
+  </div>`,
+  mount(el){setTimeout(()=>sfx('hit'),350);const v=el.querySelector('#vidBtn');if(v)v.onclick=()=>openVideo(q)}};
+},
+move(sd){
+  const q=S.questions[sd.qi];
+  return{html:`<div class="half a"><div class="huge">A</div></div><div class="half b"><div class="huge">B</div></div><div class="mid-line"></div>
+  <div class="mv-head"><div class="eyebrow fi">STEP 1 <span class="dot"></span> MOVE</div><h2 class="fu" style="--d:.3s">내 생각과 같은 쪽으로 이동하세요</h2><p class="mv-q fu" style="--d:.45s">${esc(q.question)}</p></div>
+  <div class="side a fu" style="--d:.6s"><div class="teamname">RED TEAM<small>A</small></div><p class="o">${esc(q.optionA)}</p>${counter('v1.a',q.v1.a,'red')}</div>
+  <div class="side b fu" style="--d:.7s"><div class="teamname"><small>B</small>BLUE TEAM</div><p class="o">${esc(q.optionB)}</p>${counter('v1.b',q.v1.b,'blue')}</div>
+  <div class="mvtimer fi" style="--d:1s"><button class="ring" id="mvRing" title="이동 시간 10초">VS</button><button class="linkbtn" id="mvGo">이동 타이머 10초</button></div>
+  ${tugHTML()}`,
+  update(){tugUpdate(q.v1.a,q.v1.b)},
+  mount(){this.update();const ring=$('#mvRing'),btn=$('#mvGo');const st=()=>startMoveTimer(10,ring);ring.onclick=st;btn.onclick=st}};
+},
+debate(sd){
+  const q=S.questions[sd.qi];
+  const st=DEB[sd.qi]||(DEB[sd.qi]={phase:0,total:S.speech});
+  return{html:`<div class="qbar fu"><span class="qbadge">Q${pad2(sd.qi+1)}</span><p>${esc(q.question)}</p></div>
+  <div class="phases fu" style="--d:.15s">${PHASES.map((p,k)=>`<button class="ph" data-ph="${k}" style="--c:${p.c}"><span class="n">${pad2(k+1)}</span><div><b>${p.l}</b></div></button>`).join('')}</div>
+  <div class="deb-main">
+    <div class="deb-side a fu" style="--d:.3s"><small>RED TEAM</small><span class="L">A</span><p>${esc(q.optionA)}</p></div>
+    <div class="timer fu" style="--d:.4s">
+      <div class="tring" id="tring"><svg viewBox="0 0 400 400"><circle class="bgc" cx="200" cy="200" r="186"/><circle class="fgc" id="tfg" cx="200" cy="200" r="186" stroke-dasharray="1168.67" stroke-dashoffset="0"/></svg>
+        <div class="tt"><b id="tnum">0:00</b><span id="tlab">READY</span></div></div>
+      <div class="tpre">${[30,60,120].map(s=>`<button class="gbtn" data-tp="${s}">${s<60?s+'초':s/60+'분'}</button>`).join('')}<button class="gbtn" data-tadj="-10">−10초</button><button class="gbtn" data-tadj="10">+10초</button></div>
+      <div class="tctl"><button class="gbtn w1" id="tPlay" style="min-width:190px"></button><button class="gbtn" id="tRestart">↻ 다시 시작</button><button class="gbtn" id="tReset">초기화</button></div>
+    </div>
+    <div class="deb-side b fu" style="--d:.3s"><small>BLUE TEAM</small><span class="L">B</span><p>${esc(q.optionB)}</p></div>
+  </div>
+  <div class="frames"><button class="gbtn sm" id="frBtn" style="opacity:.9">💬 말하기 도움</button>
+   <button class="gbtn sm" id="phNext">다음 발언 단계 →</button></div>`,
+  mount(el){
+    TM.total=st.total;TM.left=st.total;TM.running=false;
+    const setPhase=k=>{st.phase=k;el.querySelectorAll('.ph').forEach((b,i)=>{b.classList.toggle('on',i===k);b.classList.toggle('done',i<k)});
+      const side=PHASES[k].side;el.querySelector('.deb-side.a').classList.toggle('lit',side==='a'||side==='ab');el.querySelector('.deb-side.b').classList.toggle('lit',side==='b'||side==='ab');
+      $('#tring').style.setProperty('--c',PHASES[k].c);$('#tlab').textContent=PHASES[k].en;stopTimer();TM.left=TM.total;drawTimer();
+      $('#phNext').textContent=k<PHASES.length-1?`다음: ${PHASES[k+1].l} →`:'다음 단계로 →'};
+    setPhase(st.phase);
+    el.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{sfx('pop');setPhase(+b.dataset.ph)});
+    el.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{stopTimer();TM.total=st.total=+b.dataset.tp;TM.left=TM.total;drawTimer()});
+    el.querySelectorAll('[data-tadj]').forEach(b=>b.onclick=()=>{const d=+b.dataset.tadj;TM.total=st.total=clamp(TM.total+d,10,1200);TM.left=clamp(TM.left+d,0,TM.total);if(!TM.running)TM.left=TM.total;drawTimer()});
+    $('#tPlay').onclick=toggleTimer;
+    $('#tRestart').onclick=()=>{stopTimer();TM.left=TM.total;startTimer()};
+    $('#tReset').onclick=()=>{stopTimer();TM.left=TM.total;drawTimer()};
+    $('#phNext').onclick=()=>{if(st.phase<PHASES.length-1){sfx('pop');setPhase(st.phase+1)}else next()};
+    $('#frBtn').onclick=()=>{const ex=el.querySelector('.framebox');if(ex){ex.remove();return}const f=document.createElement('div');f.className='framebox';
+      f.innerHTML=`<h4>SPEAKING FRAMES · 이렇게 말해 볼까요?</h4><ul><li>저는 <u>A / B</u>를 선택했습니다. 왜냐하면 <u>　　　　</u> 때문입니다.</li><li><u>○○</u>의 의견도 일리가 있지만, 저는 <u>　　　　</u>라고 생각합니다.</li><li>만약 <u>　　　　</u>한 상황이라면 어떻게 될까요?</li><li>이 질문에서 지키고 싶은 권리는 <u>　　　　</u>입니다.</li></ul>`;
+      f.onclick=()=>f.remove();el.appendChild(f)};
+    drawTimer();
+  }};
+},
+rethink(sd){
+  const q=S.questions[sd.qi];
+  if(!q.manual)recalcV2(q);
+  return{html:`<div class="glow g" style="width:900px;height:400px;left:510px;top:60px;opacity:.1"></div>
+  <div class="rt-head"><div class="eyebrow fi">STEP 3 <span class="dot"></span> RE-THINK</div><h1>${words('당신의 생각은 바뀌었나요?',.2)}</h1><p class="fu" style="--d:1s">생각이 바뀌었다면 지금 자리를 옮기세요. 바뀌지 않았다면 그 자리에 있어도 괜찮아요.</p></div>
+  <div class="rt-grid fu" style="--d:1.2s">
+   <div class="rt-col a"><div class="tn">RED<small>A · ${esc(q.optionA)}</small></div>
+     <div class="flow"><div class="from"><small>처음</small>${q.v1.a}</div><span class="arr">→</span>${counter('v2.a',q.v2.a,'red','sm')}</div></div>
+   <div class="rt-mid"><h4>자리를 옮긴 학생 수</h4>
+     <div class="mvrow"><span class="lab"><span style="color:var(--red)">RED</span><i>→</i><span style="color:var(--blue)">BLUE</span></span>${counter('mv.ab',q.mv.ab,'neu','xs')}</div>
+     <div class="mvrow"><span class="lab"><span style="color:var(--blue)">BLUE</span><i>→</i><span style="color:var(--red)">RED</span></span>${counter('mv.ba',q.mv.ba,'neu','xs')}</div>
+     <div class="chg">생각을 바꾼 친구<b id="chgN">0</b>명</div>
+     <div class="manual" id="manual"></div>
+   </div>
+   <div class="rt-col b"><div class="tn">BLUE<small>B · ${esc(q.optionB)}</small></div>
+     <div class="flow"><div class="from"><small>처음</small>${q.v1.b}</div><span class="arr">→</span>${counter('v2.b',q.v2.b,'blue','sm')}</div></div>
+  </div>`,
+  update(){$('#chgN').textContent=changedOf(q);
+    $$('.cnt[data-key^="v2."] .cnt-num').forEach(n=>setNum(n,getKey(n.closest('.cnt').dataset.key)));
+    $$('.cnt[data-key^="mv."] .cnt-num').forEach(n=>setNum(n,getKey(n.closest('.cnt').dataset.key)));
+    $('#manual').innerHTML=q.manual?'최종 인원을 직접 수정했어요 · <button class="linkbtn" id="autoBtn">자동 계산으로</button>':'최종 인원 = 처음 인원 ± 옮긴 학생 수 (자동)';
+    const ab=$('#autoBtn');if(ab)ab.onclick=()=>{q.manual=false;recalcV2(q);persist();this.update()}},
+  mount(){this.update()}};
+},
+result(sd){
+  const q=S.questions[sd.qi];
+  const a=q.v2.a,b=q.v2.b,pa=pct(a,b),pb=a+b?100-pa:0;const ia=pct(q.v1.a,q.v1.b);
+  const ch=changedOf(q);const da=a-q.v1.a,db=b-q.v1.b;
+  const fmtD=d=>d>0?`<span class="up">▲ ${d}</span>`:d<0?`<span class="dn">▼ ${-d}</span>`:'<span>변화 없음</span>';
+  return{html:`<div class="glow r"></div><div class="glow b"></div><div class="sweep"></div>
+  <div class="res-head"><div class="eyebrow fi">Q${pad2(sd.qi+1)} <span class="dot"></span> FINAL VOTE</div><h2 class="fu" style="--d:.2s">THE RESULT</h2><p class="fi" style="--d:.5s">${esc(q.question)}</p></div>
+  <div class="res-nums">
+    <div class="res-num a fu" style="--d:.5s"><span class="lbl">RED · A</span><span class="pct"><span id="rpa">0</span><small>%</small></span><span class="ppl"><span id="rna">0</span>명<em>처음 ${q.v1.a}명</em></span><span class="opt-t">${esc(q.optionA)}</span></div>
+    <div class="res-num b fu" style="--d:.6s"><span class="lbl">BLUE · B</span><span class="pct"><span id="rpb">0</span><small>%</small></span><span class="ppl"><em>처음 ${q.v1.b}명</em><span id="rnb">0</span>명</span><span class="opt-t">${esc(q.optionB)}</span></div>
+  </div>
+  <div class="res-bar fi" style="--d:.6s">${q.v1.a+q.v1.b?`<div class="ini" id="ini" style="left:${a+b?ia:50}%">처음</div>`:''}<div class="tug"><div class="tr" id="rtr" style="width:50%"></div><div class="tb"></div><div class="half-mark"></div></div></div>
+  <div class="res-foot">
+    <div class="pill" style="--d:2.3s">RED ${fmtD(da)}</div>
+    <div class="pill" style="--d:2.45s">생각을 바꾼 친구 <b>${ch}명</b></div>
+    <div class="pill" style="--d:2.6s">BLUE ${fmtD(db)}</div>
+  </div>
+  <div class="nojudge fi" style="--d:3s">많은 쪽이 정답은 아니에요. 중요한 것은 <b>‘왜’</b> 그렇게 생각했는가입니다.</div>`,
+  mount(){sfx('rise');setTimeout(()=>{sfx('hit');countUp($('#rpa'),pa,1700);countUp($('#rpb'),pb,1700);countUp($('#rna'),a,1700);countUp($('#rnb'),b,1700);$('#rtr').style.transition='width 1.8s cubic-bezier(.2,.75,.12,1)';$('#rtr').style.width=(a+b?pa:50)+'%'},700)}};
+},
+insight(sd){
+  const q=S.questions[sd.qi];
+  const lines=(q.relatedDeclaration||'').split('\n').filter(Boolean);
+  if(!lines.length)lines.push(...A1.split('\n'));
+  const head=lines[0];const also=lines.filter(l=>l.startsWith('함께 보기'));const body=lines.slice(1).filter(l=>!l.startsWith('함께 보기'));
+  const v=q.values||['',''];
+  return{html:`<div class="glow g" style="width:700px;height:500px;right:-100px;top:-100px;opacity:.12"></div>
+  <div class="ins-head"><div><div class="eyebrow fi">Q${pad2(sd.qi+1)} <span class="dot"></span> <span class="k">${esc(q.category)}</span></div><h2 class="fu" style="--d:.1s;margin-top:18px">HUMAN RIGHTS <span>INSIGHT</span></h2></div><p class="fi" style="--d:.3s">${esc(q.question)}</p></div>
+  <div class="ins-grid">
+    <div class="icard fu" style="--d:.3s"><h5>관련 인권 개념</h5><div class="concept">${esc(q.concept||'이 질문 속 인권')}</div><p>${esc(q.humanRightsInsight||'두 선택 모두 누군가의 권리를 지키려는 생각에서 나왔어요. A와 B 각각이 지키고 싶은 권리는 무엇이었는지 함께 정리해 봅시다.')}</p></div>
+    <div class="icard decl fu" style="--d:.45s;grid-row:span 2"><h5>세계인권선언 · 쉬운 말 풀이</h5><div class="art">${esc(head)}</div><p>${esc(body.join(' '))}</p>
+      <div class="also" style="margin-top:auto;padding-top:26px"><b style="color:var(--gold);font-size:20px">더 생각해 볼 질문</b><br><span style="display:block;margin-top:10px;font-size:34px;color:#fff;font-weight:700;line-height:1.45">${esc(q.thinkMore||'두 의견을 모두 존중하는 방법은 없을까?')}</span></div></div>
+    <div class="icard vals fu" style="--d:.6s"><h5>이 딜레마에서 부딪히는 가치</h5>${v[0]||v[1]?`<div class="vs-row"><div class="v a">${esc(v[0])}</div><span class="x">VS</span><div class="v b">${esc(v[1])}</div></div>`:''}<p style="font-size:24px">${esc(q.discussionPoint)}</p></div>
+  </div>`};
+},
+svCompare(){
+  const it=S.survey.items;
+  const tot=(ph,k)=>{const t=[0,0,0];S.survey[ph].forEach(x=>norm3(x).forEach((v,j)=>t[j]+=v));const n=t[0]+t[1]+t[2];return n?t[k]/n*100:null};
+  const ap=tot('pre',0),aq=tot('post',0),up=tot('pre',1),uq=tot('post',1);
+  const bar=(lab,arr)=>{const x=norm3(arr),n=sum(x);return `<div class="bar2"><span>${lab}</span><div class="stk">${SCALE3.map((o,k)=>`<i class="${o.k}" data-w="${n?x[k]/n*100:0}"></i>`).join('')}</div><b>${fmtP(shareOf(arr,0))}</b></div>`};
+  return{html:`<div class="glow g" style="width:900px;height:500px;right:-200px;top:200px;opacity:.12"></div>
+  <div class="sv-head" style="top:118px"><div class="eyebrow fi">BEFORE <span class="dot"></span> AFTER</div><h2 class="fu" style="--d:.15s;font-size:68px">우리 반의 인권 관련 생각과 태도 변화</h2></div>
+  <div class="cmp">
+   <div class="cmp-rows"><div class="legend fi" style="--d:.3s">${SCALE3.map(o=>`<span style="--c:${o.c}">${o.l}</span>`).join('')}<span style="margin-left:auto;--c:transparent">숫자 = ‘그렇다’ 비율</span></div>
+   ${it.map((t,i)=>{const a=shareOf(S.survey.pre[i],0),b=shareOf(S.survey.post[i],0);const d=a!=null&&b!=null?Math.round(b)-Math.round(a):null;
+     return `<div class="cmp-row fu" style="--d:${.35+i*.08}s"><p><i>${pad2(i+1)}</i>${esc(t)}</p>
+     <div class="bars2">${bar('사전',S.survey.pre[i])}${bar('사후',S.survey.post[i])}</div>
+     <div class="delta ${d==null?'eq':d>=1?'up':d<=-1?'dn':'eq'}" style="font-size:34px">${fmtD(a,b)}</div></div>`}).join('')}</div>
+   <div class="cmp-side fu" style="--d:.6s"><div class="eyebrow" style="font-size:15px">전체 ‘그렇다’ 비율</div>
+     <div class="big"><div class="pre"><small>BEFORE</small><b>${fmtP(ap)}</b></div><span class="arr">→</span><div class="post"><small>AFTER</small><b>${fmtP(aq)}</b></div></div>
+     <div style="font-size:22px;color:var(--sub)">‘잘 모르겠다’ <b style="color:#fff">${fmtP(up)} → ${fmtP(uq)}</b></div>
+     <div class="disc">우리 반이 스스로 답한 <b>생각의 변화</b>를 돌아보는 자료예요. 인권의식을 점수로 재는 것이 아니에요. 왜 생각이 바뀌었는지, 또는 왜 그대로인지 이야기해 볼까요?</div></div>
+  </div>`,
+  mount(el){setTimeout(()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),500)}};
+},
+summary(){
+  const st=sessStats(S);
+  const catCount={};S.questions.forEach(q=>catCount[q.category]=(catCount[q.category]||0)+1);
+  const mini=(lab,a,b)=>`<div class="ml"><span>${lab}</span><div class="tug"><div class="tr" style="width:${a+b?pct(a,b):50}%;${a+b?'':'opacity:.2'}"></div><div class="tb" style="${a+b?'':'opacity:.2'}"></div></div><b><span style="color:var(--red)">${a}</span>:<span style="color:var(--blue)">${b}</span></b></div>`;
+  return{html:`<div class="sum-head"><div><div class="eyebrow fi"><span class="k">${esc(S.title)}</span> <span class="dot"></span> ${fmtDate(S.created)}</div><h2 class="fu" style="--d:.1s;margin-top:16px">OUR CHOICES</h2></div>
+   <div class="sum-stats fu" style="--d:.25s"><div><small>QUESTIONS</small><b>${st.played}<span style="font-size:36px;color:var(--mute)">/${S.questions.length}</span></b></div><div><small>MIND CHANGES</small><b style="color:var(--gold)">${st.changed}</b></div><div><small>CATEGORIES</small><b>${st.cats.length}<span style="font-size:36px;color:var(--mute)">/8</span></b></div></div></div>
+  <div class="sum-cats fu" style="--d:.35s">${CATS.map(c=>`<span class="${catCount[c.name]?'on':''}">${c.name.replace('의 권리','')}${catCount[c.name]?`<em>${catCount[c.name]}</em>`:''}</span>`).join('')}</div>
+  <div class="sum-table fu" style="--d:.45s"><div class="sum-row h"><span>NO</span><span>QUESTION</span><span>BEFORE → AFTER (A:B)</span><span style="text-align:center">MIND CHANGES</span></div>
+   ${S.questions.map((q,i)=>`<div class="sum-row"><span class="n">${pad2(i+1)}</span><div class="q"><small>${esc(q.category)}</small><p>${esc(q.question)}</p></div><div class="mini">${mini('처음',q.v1.a,q.v1.b)}${mini('최종',q.v2.a,q.v2.b)}</div><div class="ch">${changedOf(q)}<small>명</small></div></div>`).join('')}
+  </div>
+  <div class="sum-act fu" style="--d:.6s"><button class="gbtn sm" id="csvBtn">CSV로 저장하기</button>${S.survey.enabled?'<button class="gbtn sm" id="svBtn">생각 변화 다시 보기</button>':''}<button class="gbtn sm" id="homeBtn">교사 화면으로</button></div>`,
+  mount(){$('#csvBtn').onclick=()=>{exportCSV(S);toast('CSV 파일을 저장했어요')};const sv=$('#svBtn');if(sv)sv.onclick=()=>go(SLIDES.findIndex(s=>s.t==='svCompare'),-1);$('#homeBtn').onclick=()=>exitGame(true)}};
+},
+outro(){
+  return{html:`<div class="glow r" style="width:800px;height:600px;left:-200px;top:240px;opacity:.22"></div><div class="glow b" style="width:800px;height:600px;right:-200px;top:240px;opacity:.24"></div>
+  <div class="center"><div class="eyebrow fi">12.10 <span class="dot"></span> HUMAN RIGHTS DAY</div>
+   <h1 class="fu" style="--d:.2s;margin-top:30px">THE CHOICE<br><span>IS YOURS.</span></h1>
+   <blockquote class="fu" style="--d:.7s">모든 사람은 태어날 때부터 <b>자유롭고</b>,<br>존엄과 권리에 있어 <b>평등하다.</b><cite>— 세계인권선언 제1조</cite></blockquote>
+   <div class="fu" style="--d:1.2s;margin-top:60px"><button class="gbtn sm" id="endBtn">수업 마치기</button></div></div>`,
+  mount(){setTimeout(()=>sfx('hit'),300);$('#endBtn').onclick=()=>exitGame(true)}};
+}
+};
+
+/* tug */
+function tugHTML(){return `<div class="tugwrap fi" style="--d:.9s"><div class="tuglab"><span class="pc a"><span id="tpa">0</span><small>%</small></span><span class="tot" id="ttot"></span><span class="pc b"><span id="tpb">0</span><small>%</small></span></div><div class="tug"><div class="tr" id="ttr" style="width:50%"></div><div class="tb"></div><div class="half-mark"></div></div></div>`}
+function tugUpdate(a,b){const p=pct(a,b);$('#tpa').textContent=a+b?p:0;$('#tpb').textContent=a+b?100-p:0;$('#ttr').style.width=(a+b?p:50)+'%';
+  const n=a+b,cs=S.classSize;$('#ttot').innerHTML=`참여 <b>${n}</b>명${cs?` / 학급 ${cs}명${n!==cs&&n>0?` <span class="warnc">· ${n<cs?cs-n+'명 남음':n-cs+'명 초과'}</span>`:''}`:''}`}
+
+/* move timer */
+let mvT=null;
+function startMoveTimer(sec,ring){clearMoveTimer();let left=sec;ring.classList.add('run');ring.textContent=left;sfx('tick');
+  mvT=setInterval(()=>{left--;if(left<=0){clearMoveTimer();ring.textContent='GO';sfx('end');setTimeout(()=>{if(ring.isConnected)ring.textContent='VS'},1500)}else{ring.textContent=left;if(left<=3)sfx('tick')}},1000)}
+function clearMoveTimer(){if(mvT){clearInterval(mvT);mvT=null}const r=$('#mvRing');if(r)r.classList.remove('run')}
+
+/* debate timer */
+const PHASES=[
+ {l:'RED TEAM 발언',s:'A를 고른 이유 말하기',c:'#E64B55',side:'a',en:'RED TEAM'},
+ {l:'BLUE TEAM 발언',s:'B를 고른 이유 말하기',c:'#3978D6',side:'b',en:'BLUE TEAM'},
+ {l:'반론',s:'상대 의견에 질문·반박하기',c:'#C9CED8',side:'ab',en:'REBUTTAL'},
+ {l:'자유 토론',s:'누구나 자유롭게',c:'#CFAE6E',side:'ab',en:'OPEN FLOOR'}
+];
+const DEB={};
+const TM={total:60,left:60,running:false,int:null,endAt:0};
+function drawTimer(){
+  const n=$('#tnum');if(!n)return;
+  const l=Math.max(0,TM.left);const m=Math.floor(Math.ceil(l)/60),s=Math.ceil(l)%60;
+  n.textContent=`${m}:${pad2(s)}`;
+  const C=1168.67;$('#tfg').style.strokeDashoffset=C*(1-l/Math.max(1,TM.total));
+  const r=$('#tring');r.classList.toggle('low',TM.running&&l<=10&&l>0);r.classList.toggle('over',l<=0&&TM.total>0&&TM.done);
+  $('#tPlay').innerHTML=TM.running?'❚❚ 일시정지':(TM.left<TM.total&&TM.left>0?'▶ 계속':'▶ 시작');
+}
+function startTimer(){if(TM.left<=0)TM.left=TM.total;TM.done=false;TM.running=true;TM.endAt=performance.now()+TM.left*1000;let lastS=Math.ceil(TM.left);
+  TM.int=setInterval(()=>{TM.left=(TM.endAt-performance.now())/1000;const cs=Math.ceil(TM.left);if(cs!==lastS){lastS=cs;if(cs<=5&&cs>0)sfx('tick')}
+    if(TM.left<=0){TM.left=0;TM.done=true;stopTimer();sfx('end');const t=$('#tlab');if(t)t.textContent='TIME UP'}drawTimer()},100);drawTimer()}
+function stopTimer(){if(TM.int){clearInterval(TM.int);TM.int=null}TM.running=false;if($('#tnum'))drawTimer()}
+function toggleTimer(){if(!$('#tnum'))return;if(TM.running)stopTimer();else startTimer()}
+
+/* video */
+function openVideo(q){
+  const id=ytId(q.videoUrl);const start=ytStart(q.videoUrl);
+  const el=document.createElement('div');el.className='ov video-ov';
+  const online=navigator.onLine;
+  el.innerHTML=`${q.preVideoQuestion?`<div class="vq"><small>BEFORE WATCHING · 생각하며 보기</small>${esc(q.preVideoQuestion)}</div>`:`<div class="vq"><small>VIDEO</small>${esc(q.videoTitle||'영상 자료')}</div>`}
+   <div class="vframe">${online?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${start?'&start='+start:''}" title="${esc(q.videoTitle||'영상')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+     :`<div class="off"><b style="font-size:40px;color:#fff">인터넷에 연결되어 있지 않아요</b>영상은 인터넷이 연결되었을 때만 재생됩니다.<br>질문과 토론은 그대로 진행할 수 있어요.</div>`}</div>
+   ${q.postVideoQuestion?`<div class="vq"><small>AFTER WATCHING · 함께 이야기해요</small>${esc(q.postVideoQuestion)}</div>`:''}
+   <div class="vrow"><button class="gbtn sm" id="vYt">유튜브에서 열기 ↗</button><button class="gbtn sm w1" id="vClose">닫기</button></div>`;
+  $('#ovl').innerHTML='';$('#ovl').appendChild(el);
+  el.querySelector('#vClose').onclick=closeOv;
+  el.querySelector('#vYt').onclick=()=>window.open(`https://www.youtube.com/watch?v=${id}${start?'&t='+start+'s':''}`,'_blank','noopener');
+}
+
+/* =========================================================
+   CSV
+   ========================================================= */
+function exportCSV(s){
+  if(!s)return;
+  const c=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=[['THE CHOICE 토론 기록'],['수업 제목',s.title],['일시',fmtDate(s.created)],['학급 인원',s.classSize],[],
+    ['번호','카테고리','질문','A 선택지','B 선택지','처음 A','처음 B','최종 A','최종 B','RED→BLUE 이동','BLUE→RED 이동','생각을 바꾼 학생 수','최종 A 비율(%)','최종 B 비율(%)']];
+  s.questions.forEach((q,i)=>{const p=pct(q.v2.a,q.v2.b);rows.push([i+1,q.category,q.question,q.optionA,q.optionB,q.v1.a,q.v1.b,q.v2.a,q.v2.b,q.mv.ab,q.mv.ba,changedOf(q),q.v2.a+q.v2.b?p:'',q.v2.a+q.v2.b?100-p:''])});
+  const cat={};s.questions.forEach(q=>cat[q.category]=(cat[q.category]||0)+1);
+  rows.push([],['카테고리별 진행 현황']);CATS.forEach(k=>rows.push([k.name,cat[k.name]||0]));
+  if(s.survey.enabled){rows.push([],['우리 반의 인권 관련 생각과 태도 변화 (학급 단위 집계)'],['문항','사전 그렇다','사전 잘 모르겠다','사전 아니다','사후 그렇다','사후 잘 모르겠다','사후 아니다','사전 그렇다(%)','사후 그렇다(%)','그렇다 변화(%p)']);
+    s.survey.items.forEach((t,i)=>{const x=norm3(s.survey.pre[i]),y=norm3(s.survey.post[i]);const a=shareOf(x,0),b=shareOf(y,0);rows.push([t,...x,...y,a==null?'':Math.round(a),b==null?'':Math.round(b),a==null||b==null?'':Math.round(b)-Math.round(a)])});
+    rows.push(['※ 이 결과는 인권의식의 객관적 측정치가 아니라 학급 구성원의 생각 변화를 돌아보기 위한 자료입니다.'])}
+  const d=new Date(s.created);
+  download(`THE_CHOICE_${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}.csv`,'﻿'+rows.map(r=>r.map(c).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+
+/* init */
+renderTeacher();
+</script>
+</body>
+</html>
