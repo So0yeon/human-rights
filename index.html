@@ -977,7 +977,7 @@ function viewHome(cur){
      </div>
      <aside class="card hside">
        <div><div class="lab">질문 개수</div><div class="stepper"><button data-act="hcnt" data-d="-1">−</button><b><input class="cntin" id="homeCnt" type="number" min="1" max="${BANK.filter(usable).length}" value="${SET.count}"><small>개</small></b><button data-act="hcnt" data-d="1">+</button></div></div>
-       <div><div class="lab">우리 반 인원</div><div class="stepper"><button data-act="cls" data-d="-1">−</button><b>${SET.classSize}<small>명</small></b><button data-act="cls" data-d="1">+</button></div></div>
+       <div><div class="lab">우리 반 인원</div><div class="stepper"><button data-act="cls" data-d="-1">−</button><b><input class="cntin" id="homeCls" type="number" min="1" max="60" inputmode="numeric" data-set="classSize" value="${SET.classSize}" aria-label="우리 반 인원"><small>명</small></b><button data-act="cls" data-d="1">+</button></div></div>
        <button class="bigstart" data-act="start">수업 시작 ▶</button>
        <button class="textlink" data-act="toPrep">상세 설정 (발언 시간 · 조사 · 영상) →</button>
      </aside>
@@ -1204,7 +1204,7 @@ $('#tmain').addEventListener('input',e=>{
   if(t.dataset.survey!=null){SURVEY[+t.dataset.survey]=t.value;store.set('survey',SURVEY)}
   if(t.id==='bankQ'){bankQ=t.value;const pos=t.selectionStart;renderTeacher();const n=$('#bankQ');n.focus();n.setSelectionRange(pos,pos)}
 });
-$('#tmain').addEventListener('keydown',e=>{if(e.target.id==='homeCnt'&&e.key==='Enter')e.target.blur()});
+$('#tmain').addEventListener('keydown',e=>{if((e.target.id==='homeCnt'||e.target.id==='homeCls')&&e.key==='Enter')e.target.blur()});
 $('#tmain').addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='homeCnt'){homeCount(t.value);return}
